@@ -14,6 +14,12 @@ find_package(SFML 2 COMPONENTS audio QUIET)
 set(SOURCES
 	src/TetrisX.cpp
 	src/TetrisX_completion.cpp
+	src/TetrisX_setup.cpp
+	src/TetrisX_loop.cpp
+	src/TetrisX_spawn.cpp
+	src/TetrisX_draw.cpp
+	src/TetrisX_move.cpp
+	src/TetrisX_rotate.cpp
     src/multiverse_main.cpp
     src/core.cpp
     src/audio.cpp
