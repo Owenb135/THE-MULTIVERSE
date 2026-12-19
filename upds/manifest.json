@@ -1,6 +1,6 @@
 {
-  "latest_version": "1.4.2",
-  "release_notes": "Version 1.4.2 improves Debian updater package validation and refactors TetrisX into smaller, easier-to-maintain components. It also updates the project gallery and documentation.",
+  "latest_version": "1.4.3",
+  "release_notes": "Version 1.4.3 adds a dedicated Personality Modules submenu with a return option to the main menu. The main menu has been reorganized, and the README now documents the new navigation.",
   "platforms": {
     "ubuntu_deb": {
       "url": "https://github.com/Owenb135/THE-MULTIVERSE/raw/refs/heads/main/upds/build.deb",

@@ -12,6 +12,47 @@
 #include <limits>
 #include <thread>
 
+namespace {
+void run_personality_menu() {
+    while (true) {
+        showPersonalityMenu();
+
+        int module;
+        if (!(std::cin >> module)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            clear_screen();
+            std::cout << "Invalid selection. Please try again.\n";
+            std::this_thread::sleep_for(std::chrono::seconds(2));
+            clear_screen();
+            continue;
+        }
+
+        if (module == 0) {
+            clear_screen();
+            return;
+        }
+        if (module < 1 || module > 5) {
+            clear_screen();
+            std::cout << "Invalid selection. Please try again.\n";
+            std::this_thread::sleep_for(std::chrono::seconds(2));
+            clear_screen();
+            continue;
+        }
+
+        clear_screen();
+        switch (module) {
+        case 1: Users(); break;
+        case 2: eli(); break;
+        case 3: tyler(); break;
+        case 4: why(); break;
+        case 5: jason(); break;
+        }
+        clear_screen();
+    }
+}
+}
+
 int main() {
     using namespace std::chrono_literals;
 
@@ -56,41 +97,24 @@ int main() {
             clear_screen();
         } else if (game == 2) {
             clear_screen();
-            Users();
-            clear_screen();
+            run_personality_menu();
         } else if (game == 3) {
-            clear_screen();
-            eli();
-            clear_screen();
-        } else if (game == 4) {
-            clear_screen();
-            tyler();
-            clear_screen();
-        } else if (game == 5) {
-            clear_screen();
-            why();
-            clear_screen();
-        } else if (game == 6) {
-            clear_screen();
-            jason();
-            clear_screen();
-        } else if (game == 7) {
             clear_screen();
             gamer(bgMusic);
             clear_screen();
-        } else if (game == 8) {
+        } else if (game == 4) {
             clear_screen();
             r11(bgMusic);
             clear_screen();
-        } else if (game == 9) {
+        } else if (game == 5) {
             clear_screen();
             CODERS_TTYPE();
             clear_screen();
-        } else if (game == 10) {
+        } else if (game == 6) {
             clear_screen();
             tetris_game();
             clear_screen();
-        } else if (game == 11) {
+        } else if (game == 7) {
             clear_screen();
             snake_game();
             clear_screen();

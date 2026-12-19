@@ -27,23 +27,28 @@ The goal of this project is to:
 
 ## Features
 
-Menu modules currently available in `multi.cpp`:
+Main menu:
 
 - **[1] Guessing Game** — number-guessing mini-game with basic RNG
-- **[2] User Verification** — user-specific interactive prompts
-- **[3] Eli's Crazy Program** — character dialogue / story sandbox
-- **[4] Tyler's Module** — interactive text module
-- **[5] Runtime System Error Sandbox** — error / sandbox demo
-- **[6] Jason's Sandbox** — additional sandbox module
-- **[7] Text-Based RPG Engine** — RPG-style battle flow (`rpg_game`)
-- **[8] Reptor Tasks** — task mini-game module
-- **[9] Coder's Ttype** — typing-oriented module
-- **[10] TetrisX** - A Tetris game created by [@iibram](https://github.com/iibram) and upgraded by [@Owenb135](https://github.com/Owenb135)
-- **[11] Snake** - A simple Snake game using the same style as **TetrisX**
+- **[2] Personality Modules** — opens the personality submenu
+- **[3] Text-Based RPG Engine** — RPG-style battle flow (`rpg_game`)
+- **[4] Reptor Tasks** — task mini-game module
+- **[5] Coder's Ttype** — typing-oriented module
+- **[6] TetrisX** - A Tetris game created by [@iibram](https://github.com/iibram) and upgraded by [@Owenb135](https://github.com/Owenb135)
+- **[7] Snake** - A simple Snake game using the same style as **TetrisX**
+
+Personality submenu:
+
+- **[1] User Verification** — user-specific interactive prompts
+- **[2] Eli's Crazy Program** — character dialogue / story sandbox
+- **[3] Tyler's Module** — interactive text module
+- **[4] Runtime System Error Sandbox** — error / sandbox demo
+- **[5] Jason's Sandbox** — additional sandbox module
+- **[0] Return to the main menu**
 
 Cross-cutting:
 
-- Multi-module selection menu at startup
+- Separate main and personality module menus
 - Background music via SFML (`rsc/music/`)
 - Optional self-update for compatible Debian/Ubuntu `.deb` installations
 - Linux CPack outputs: `.deb`, `.rpm`, and `.tar.gz`
