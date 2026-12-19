@@ -52,7 +52,7 @@ target_compile_definitions(MultiverseApp PRIVATE
 
 # --- CPack Configuration ---
 set(CPACK_PACKAGE_NAME "TheMultiverse")
-set(CPACK_PACKAGE_VERSION "1.4.3")
+set(CPACK_PACKAGE_VERSION "1.4.4")
 set(CPACK_PACKAGE_CONTACT "Owen0963/Owenb135")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "The Multiverse Game")
 set(CPACK_PACKAGE_VENDOR "TheMultiverse")
@@ -78,7 +78,6 @@ install(FILES Multiverse.desktop DESTINATION share/applications)
 # 3. Install your specific music files from rsc/music directory
 install(FILES 
     "rsc/music/chiptune.mp3"
-    "rsc/music/watermello-phonk-phonk-music.mp3"
     DESTINATION share/TheMultiverse/music
 )
 include(CPack)

@@ -1,6 +1,6 @@
 {
-  "latest_version": "1.4.3",
-  "release_notes": "Version 1.4.3 adds a dedicated Personality Modules submenu with a return option to the main menu. The main menu has been reorganized, and the README now documents the new navigation.",
+  "latest_version": "1.4.4",
+  "release_notes": "Version 1.4.4 removes the Watermello Phonk soundtrack and uses chiptune.mp3 for the RPG and Guessing Game modules. The removed track is no longer included in Linux packages.",
   "platforms": {
     "ubuntu_deb": {
       "url": "https://github.com/Owenb135/THE-MULTIVERSE/raw/refs/heads/main/upds/build.deb",

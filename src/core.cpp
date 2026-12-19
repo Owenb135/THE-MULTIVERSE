@@ -6,7 +6,7 @@
 #include <iostream>
 
 namespace {
-const std::string CURRENT_VERSION = "1.4.3";
+const std::string CURRENT_VERSION = "1.4.4";
 }
 
 const std::string& get_version() {
