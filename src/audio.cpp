@@ -2,11 +2,12 @@
 
 #include <filesystem>
 #include <iostream>
+#include <unordered_map>
 #include <vector>
 
 #ifndef NOSOUND
 bool playTrack(sf::Music& music, const std::string& filename) {
-    music.stop();
+    static std::unordered_map<const sf::Music*, std::filesystem::path> activeTracks;
 
     std::vector<std::filesystem::path> musicDirectories = {
         "/usr/share/TheMultiverse/music"
@@ -27,22 +28,39 @@ bool playTrack(sf::Music& music, const std::string& filename) {
 #endif
     musicDirectories.push_back(std::filesystem::current_path() / "rsc/music");
 
+    std::filesystem::path trackPath;
     for (const auto& directory : musicDirectories) {
-        const auto trackPath = directory / filename;
+        const auto candidate = directory / filename;
         std::error_code error;
-        if (!std::filesystem::is_regular_file(trackPath, error)) {
-            continue;
+        if (std::filesystem::is_regular_file(candidate, error)) {
+            trackPath = candidate;
+            break;
         }
-        if (music.openFromFile(trackPath.string())) {
-            music.play();
-            return true;
-        }
-        std::cerr << "Failed to open audio track: " << trackPath << '\n';
+    }
+
+    if (trackPath.empty()) {
+        music.stop();
+        activeTracks.erase(&music);
+        std::cerr << "Failed to find audio track: " << filename
+                  << " (checked installed, executable-relative, and source music directories)\n";
         return false;
     }
 
-    std::cerr << "Failed to find audio track: " << filename
-              << " (checked installed, executable-relative, and source music directories)\n";
+    const auto activeTrack = activeTracks.find(&music);
+    if (music.getStatus() == sf::Music::Playing &&
+        activeTrack != activeTracks.end() && activeTrack->second == trackPath) {
+        return true;
+    }
+
+    music.stop();
+    if (music.openFromFile(trackPath.string())) {
+        activeTracks[&music] = trackPath;
+        music.play();
+        return true;
+    }
+
+    activeTracks.erase(&music);
+    std::cerr << "Failed to open audio track: " << trackPath << '\n';
     return false;
 }
 #else

@@ -1,6 +1,6 @@
 {
-  "latest_version": "1.4.4",
-  "release_notes": "Version 1.4.4 removes the Watermello Phonk soundtrack and uses chiptune.mp3 for the RPG and Guessing Game modules. The removed track is no longer included in Linux packages.",
+  "latest_version": "1.4.5",
+  "release_notes": "Version 1.4.5 clears the terminal screen using platform-aware commands and keeps the current music playing when another game requests the same track.",
   "platforms": {
     "ubuntu_deb": {
       "url": "https://github.com/Owenb135/THE-MULTIVERSE/raw/refs/heads/main/upds/build.deb",
