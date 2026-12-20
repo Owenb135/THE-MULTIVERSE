@@ -35,6 +35,11 @@ set(SOURCES
         src/multiverse_main.h
 )
 
+if(WIN32)
+	enable_language(RC)
+	list(APPEND SOURCES windows_resources.rc)
+endif()
+
 # Create the application
 add_executable(MultiverseApp ${SOURCES})
 target_include_directories(MultiverseApp PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")

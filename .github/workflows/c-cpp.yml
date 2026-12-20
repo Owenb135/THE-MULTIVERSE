@@ -75,13 +75,15 @@ jobs:
             echo "A newer main commit exists; skipping stale package publication."
             exit 0
           fi
+          version=$(jq -er '.latest_version | select(type == "string" and length > 0)' upds/manifest.json)
 
           if ! gh release view latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create latest --repo "$GITHUB_REPOSITORY" \
-              --title "Latest main build" \
+              --title "v$version" \
               --notes "Rolling packages built from the latest successful main-branch workflows." || \
               gh release view latest --repo "$GITHUB_REPOSITORY"
           fi
+          gh release edit latest --title "v$version" --repo "$GITHUB_REPOSITORY"
           gh release upload latest \
             packages/build.deb packages/build.rpm packages/build.tar.gz \
             --clobber --repo "$GITHUB_REPOSITORY"
