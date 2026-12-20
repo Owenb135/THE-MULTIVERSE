@@ -1,6 +1,6 @@
 {
-  "latest_version": "1.4.7",
-  "release_notes": "Version 1.4.7 publishes the current Windows and Linux builds from successful main-branch workflows. It also has cleaned up some code",
+  "latest_version": "1.4.8",
+  "release_notes": "Version 1.4.8 fixes Linux builds to include SFML 2 audio and switches the soundtrack to OGG for reliable playback.",
   "platforms": {
     "ubuntu_deb": {
       "url": "https://github.com/Owenb135/THE-MULTIVERSE/releases/download/latest/build.deb",

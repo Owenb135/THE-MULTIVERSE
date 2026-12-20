@@ -20,13 +20,13 @@ void tetris_game() {
 
 void r11(sf::Music& bgMusic) {
     bgMusic.setLoop(true);
-    playTrack(bgMusic, "chiptune.mp3");
+    playTrack(bgMusic, "chiptune.ogg");
     r10();
 }
 
 void gamer(sf::Music& bgMusic) {
     bgMusic.setLoop(true);
-    playTrack(bgMusic, "chiptune.mp3");
+    playTrack(bgMusic, "chiptune.ogg");
     std::this_thread::sleep_for(std::chrono::seconds(3));
     rpg_game();
 }

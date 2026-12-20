@@ -9,6 +9,7 @@ set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE")
 
 # 1. Find SFML 2 Audio; SFML 3 is not compatible with this codebase yet.
 find_package(SFML 2 COMPONENTS audio QUIET)
+option(MULTIVERSE_REQUIRE_AUDIO "Fail configuration when SFML 2 audio is unavailable" OFF)
 
 # Define source files
 set(SOURCES
@@ -47,9 +48,11 @@ target_include_directories(MultiverseApp PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/sr
 # 2. Link SFML Audio to your executable
 if(SFML_FOUND)
 	target_link_libraries(MultiverseApp PRIVATE sfml-audio)
+elseif(MULTIVERSE_REQUIRE_AUDIO)
+	message(FATAL_ERROR "SFML 2 audio is required for this build.")
 else ()
-message("WARNING: NO SFML FOUND, using NOSOUND")
-set(FLAGS "-DNOSOUND")
+	message("WARNING: NO SFML FOUND, using NOSOUND")
+	set(FLAGS "-DNOSOUND")
 endif()
 target_compile_definitions(MultiverseApp PRIVATE
 	${FLAGS}
@@ -58,7 +61,7 @@ target_compile_definitions(MultiverseApp PRIVATE
 
 # --- CPack Configuration ---
 set(CPACK_PACKAGE_NAME "TheMultiverse")
-set(CPACK_PACKAGE_VERSION "1.4.7")
+set(CPACK_PACKAGE_VERSION "1.4.8")
 set(CPACK_PACKAGE_CONTACT "Owen0963/Owenb135")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "The Multiverse Game")
 set(CPACK_PACKAGE_VENDOR "TheMultiverse")
@@ -83,7 +86,7 @@ install(FILES Multiverse.desktop DESTINATION share/applications)
 
 # 3. Install your specific music files from rsc/music directory
 install(FILES 
-    "rsc/music/chiptune.mp3"
+    "rsc/music/chiptune.ogg"
     DESTINATION share/TheMultiverse/music
 )
 include(CPack)

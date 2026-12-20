@@ -49,7 +49,7 @@ int main() {
 
     sf::Music bgMusic;
     bgMusic.setLoop(true);
-    playTrack(bgMusic, "chiptune.mp3");
+    playTrack(bgMusic, "chiptune.ogg");
 
     std::cout
         << R"(╦ ╦┌─┐┬  ┌─┐┌─┐┌┬┐┌─┐  ┌┬┐┌─┐  ┌┬┐┬ ┬┌─┐  ┌┬┐┬ ┬┬ ┌┬┐┬┬  ┬┌─┐┬─┐┌─┐┌─┐
