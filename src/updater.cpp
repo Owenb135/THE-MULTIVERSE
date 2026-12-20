@@ -21,7 +21,7 @@
 namespace {
 #if defined(__linux__)
 const std::string MANIFEST_URL =
-    "https://raw.githubusercontent.com/Owenb135/THE-MULTIVERSE/refs/heads/main/upds/manifest.json";
+    "https://raw.githubusercontent.com/Owenb135/THE-MULTIVERSE/main/upds/manifest.json";
 
 std::string parse_json_value(const std::string& json, const std::string& key) {
     size_t pos = json.find("\"" + key + "\"");
@@ -177,7 +177,9 @@ bool trusted_download_url(const std::string& url) {
     return url.rfind(
         "https://github.com/Owenb135/THE-MULTIVERSE/raw/refs/heads/main/upds/", 0) == 0 ||
         url.rfind(
-        "https://raw.githubusercontent.com/Owenb135/THE-MULTIVERSE/refs/heads/main/upds/", 0) == 0;
+        "https://raw.githubusercontent.com/Owenb135/THE-MULTIVERSE/refs/heads/main/upds/", 0) == 0 ||
+        url.rfind(
+        "https://github.com/Owenb135/THE-MULTIVERSE/releases/download/latest/", 0) == 0;
 }
 
 bool valid_update_package(const std::string& package_path, const std::string& expected_version) {

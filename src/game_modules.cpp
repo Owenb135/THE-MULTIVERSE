@@ -27,7 +27,6 @@ void r11(sf::Music& bgMusic) {
 void gamer(sf::Music& bgMusic) {
     bgMusic.setLoop(true);
     playTrack(bgMusic, "chiptune.mp3");
-    std::cout << "Welcome to the newest and best game I made...\n";
     std::this_thread::sleep_for(std::chrono::seconds(3));
     rpg_game();
 }

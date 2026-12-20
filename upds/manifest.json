@@ -1,10 +1,23 @@
 {
-  "latest_version": "1.4.5",
-  "release_notes": "Version 1.4.5 clears the terminal screen using platform-aware commands and keeps the current music playing when another game requests the same track.",
+  "latest_version": "1.4.6",
+  "release_notes": "Version 1.4.6 publishes the current Windows and Linux builds from successful main-branch workflows. It also has cleaned up some code",
   "platforms": {
     "ubuntu_deb": {
-      "url": "https://github.com/Owenb135/THE-MULTIVERSE/raw/refs/heads/main/upds/build.deb",
-      "filename": "update.deb"
+      "url": "https://github.com/Owenb135/THE-MULTIVERSE/releases/download/latest/build.deb",
+      "filename": "build.deb"
+    },
+    "rpm": {
+      "url": "https://github.com/Owenb135/THE-MULTIVERSE/releases/download/latest/build.rpm",
+      "filename": "build.rpm"
+    },
+    "tar.gz": {
+      "url": "https://github.com/Owenb135/THE-MULTIVERSE/releases/download/latest/build.tar.gz",
+      "filename": "build.tar.gz"
+    },
+    "windows": {
+      "url": "https://github.com/Owenb135/THE-MULTIVERSE/releases/download/latest/TheMultiverse-Windows.zip",
+      "filename": "TheMultiverse-Windows.zip",
+      "artifact_name": "TheMultiverse-Windows"
     }
   }
 }

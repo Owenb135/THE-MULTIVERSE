@@ -1,16 +1,4 @@
-#include "audio.h"
-#include "core.h"
-#include "external_modules.h"
-#include "game_modules.h"
-#include "guessing_game.h"
-#include "menu.h"
-#include "personality_modules.h"
-#include "updater.h"
-
-#include <chrono>
-#include <iostream>
-#include <limits>
-#include <thread>
+#include "multiverse_main.h"
 
 namespace {
 void run_personality_menu() {
@@ -41,6 +29,7 @@ void run_personality_menu() {
         }
 
         clear_screen();
+        // Ignore error for switch, no default needed
         switch (module) {
         case 1: Users(); break;
         case 2: eli(); break;

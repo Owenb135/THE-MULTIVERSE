@@ -116,11 +116,12 @@ builds, but without audio. Install an SFML 2 development package to enable audio
 
 ### Windows release usage
 
-For Windows users, no build is required.
+For Windows users, download the latest main-branch build archive from
+[GitHub](https://github.com/Owenb135/THE-MULTIVERSE/releases/download/latest/TheMultiverse-Windows.zip).
 
-1. Download the latest release from [GitHub Releases](https://github.com/Owenb135/THE-MULTIVERSE/releases/tag/v1.3.7-w))
-2. Run the latest `.exe` file from the release
-3. NOTE: Windows is in great beta stage, it may not even look close to the Linux version.
+1. Extract `TheMultiverse-Windows.zip`.
+2. Run `MultiverseApp.exe` from the extracted folder.
+3. Windows automatic in-app updates are not currently supported.
 
 ---
 

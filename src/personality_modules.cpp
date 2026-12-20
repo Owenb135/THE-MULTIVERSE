@@ -12,7 +12,7 @@ void Users() {
   std::string user;
   std::cout << "Please enter your username:\n";
   std::cin >> user;
-  if (lowercase(user) == "Owen2024dj") { // You can reject this if you want your style (?)
+  if (lowercase(user) == "Owen2024dj" || user == "Owen2024dj" || user == "Owen0963" || user == "owen0963" ) {
     std::cout << "Welcome Owen, Do you want to game?\n";
     std::string y_n;
     // This is for if they want to game.

@@ -129,8 +129,62 @@ jobs:
             }
           }
 
+      - name: Archive Windows build
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "release\*" `
+            -DestinationPath "release\TheMultiverse-Windows.zip" `
+            -Force
+
       - name: Upload Windows build
         uses: actions/upload-artifact@v4
         with:
           name: TheMultiverse-Windows
-          path: release\
+          path: release\TheMultiverse-Windows.zip
+
+  publish-windows:
+    needs: build-windows
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Windows build
+        uses: actions/download-artifact@v4
+        with:
+          name: TheMultiverse-Windows
+          path: windows-artifact
+
+      - name: Publish latest Windows build
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $remoteRef = git ls-remote origin refs/heads/main
+          $latestCommit = ($remoteRef -split '\s+')[0]
+          if ($latestCommit -ne $env:GITHUB_SHA) {
+            Write-Host "A newer main commit exists; skipping stale package publication."
+            exit 0
+          }
+
+          gh release view latest --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create latest --repo $env:GITHUB_REPOSITORY `
+              --title "Latest main build" `
+              --notes "Rolling packages built from the latest successful main-branch workflows."
+            if ($LASTEXITCODE -ne 0) {
+              gh release view latest --repo $env:GITHUB_REPOSITORY
+              if ($LASTEXITCODE -ne 0) {
+                throw "Could not create or find the rolling latest release."
+              }
+            }
+          }
+
+          gh release upload latest "windows-artifact\TheMultiverse-Windows.zip" `
+            --clobber --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not publish the Windows build archive."
+          }

@@ -21,7 +21,7 @@ jobs:
     - name: Install Dependencies
       run: |
         sudo apt update
-        sudo apt install -y libsfml-dev
+        sudo apt install -y libsfml-dev rpm
 
     # 3. Create the build folder environment
     - name: create build directory
@@ -29,4 +29,58 @@ jobs:
 
     # 4. Compile the project with CMake
     - name: run cmake
-      run: cd .build && cmake .. && make
+      run: cmake -S . -B .build && cmake --build .build --parallel
+
+    - name: Package Linux builds
+      run: |
+        cd .build
+        version=$(sed -n 's/^[[:space:]]*set(CPACK_PACKAGE_VERSION "\([^"]*\)").*/\1/p' ../CMakeLists.txt)
+        test -n "$version"
+        cpack -G DEB
+        cpack -G RPM
+        cpack -G TGZ
+        cp "TheMultiverse-${version}-Linux.deb" build.deb
+        cp "TheMultiverse-${version}-Linux.rpm" build.rpm
+        cp "TheMultiverse-${version}-Linux.tar.gz" build.tar.gz
+
+    - name: Upload Linux packages
+      uses: actions/upload-artifact@v4
+      with:
+        name: TheMultiverse-Linux
+        path: .build/build.*
+
+  publish-linux:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Linux packages
+        uses: actions/download-artifact@v4
+        with:
+          name: TheMultiverse-Linux
+          path: packages
+
+      - name: Publish latest Linux packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest_commit=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$latest_commit" != "$GITHUB_SHA" ]; then
+            echo "A newer main commit exists; skipping stale package publication."
+            exit 0
+          fi
+
+          if ! gh release view latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create latest --repo "$GITHUB_REPOSITORY" \
+              --title "Latest main build" \
+              --notes "Rolling packages built from the latest successful main-branch workflows." || \
+              gh release view latest --repo "$GITHUB_REPOSITORY"
+          fi
+          gh release upload latest \
+            packages/build.deb packages/build.rpm packages/build.tar.gz \
+            --clobber --repo "$GITHUB_REPOSITORY"
