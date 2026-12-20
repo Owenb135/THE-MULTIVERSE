@@ -35,13 +35,21 @@ jobs:
       run: |
         cd .build
         version=$(sed -n 's/^[[:space:]]*set(CPACK_PACKAGE_VERSION "\([^"]*\)").*/\1/p' ../CMakeLists.txt)
+        manifest_version=$(jq -er '.latest_version' ../upds/manifest.json)
         test -n "$version"
+        test "$version" = "$manifest_version"
         cpack -G DEB
         cpack -G RPM
         cpack -G TGZ
         cp "TheMultiverse-${version}-Linux.deb" build.deb
         cp "TheMultiverse-${version}-Linux.rpm" build.rpm
         cp "TheMultiverse-${version}-Linux.tar.gz" build.tar.gz
+        test "$(dpkg-deb -f build.deb Package)" = "themultiverse"
+        test "$(dpkg-deb -f build.deb Version)" = "$version"
+        test "$(rpm -qp --queryformat '%{NAME}' build.rpm)" = "themultiverse"
+        test "$(rpm -qp --queryformat '%{VERSION}' build.rpm)" = "$version"
+        test "$(tar -xOf build.tar.gz "TheMultiverse-${version}-Linux/share/TheMultiverse/VERSION")" = "$version"
+        tar -tzf build.tar.gz | grep -Fx "TheMultiverse-${version}-Linux/bin/MultiverseApp"
 
     - name: Upload Linux packages
       uses: actions/upload-artifact@v4

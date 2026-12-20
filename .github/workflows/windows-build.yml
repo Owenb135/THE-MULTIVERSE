@@ -99,6 +99,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path release | Out-Null
 
           Copy-Item build\MultiverseApp.exe release\
+          Copy-Item build\VERSION release\
 
           Copy-Item C:\SFML\bin\sfml-audio-2.dll release\
           Copy-Item C:\SFML\bin\sfml-system-2.dll release\
@@ -117,8 +118,15 @@ jobs:
         run: |
           Get-ChildItem release
 
+          $manifestVersion = (Get-Content upds/manifest.json -Raw | ConvertFrom-Json).latest_version
+          $packageVersion = (Get-Content build\VERSION -Raw).Trim()
+          if ($packageVersion -ne $manifestVersion) {
+            throw "Windows package version $packageVersion does not match manifest version $manifestVersion."
+          }
+
           $required = @(
             "release\MultiverseApp.exe",
+            "release\VERSION",
             "release\sfml-audio-2.dll",
             "release\sfml-system-2.dll",
             "release\openal32.dll",
@@ -140,6 +148,13 @@ jobs:
           Compress-Archive -Path "release\*" `
             -DestinationPath "release\TheMultiverse-Windows.zip" `
             -Force
+          Expand-Archive -Path "release\TheMultiverse-Windows.zip" `
+            -DestinationPath "$env:RUNNER_TEMP\windows-package-check" -Force
+          $zipVersion = (Get-Content "$env:RUNNER_TEMP\windows-package-check\VERSION" -Raw).Trim()
+          $manifestVersion = (Get-Content upds/manifest.json -Raw | ConvertFrom-Json).latest_version
+          if ($zipVersion -ne $manifestVersion) {
+            throw "The generated Windows ZIP has a mismatched VERSION marker."
+          }
 
       - name: Upload Windows build
         uses: actions/upload-artifact@v4

@@ -25,6 +25,7 @@ set(SOURCES
     src/core.cpp
     src/audio.cpp
     src/updater.cpp
+    src/updater_windows.cpp
     src/guessing_game.cpp
     src/personality_modules.cpp
     src/game_modules.cpp
@@ -61,11 +62,12 @@ target_compile_definitions(MultiverseApp PRIVATE
 
 # --- CPack Configuration ---
 set(CPACK_PACKAGE_NAME "TheMultiverse")
-set(CPACK_PACKAGE_VERSION "1.4.8")
+set(CPACK_PACKAGE_VERSION "1.4.9")
 set(CPACK_PACKAGE_CONTACT "Owen0963/Owenb135")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "The Multiverse Game")
 set(CPACK_PACKAGE_VENDOR "TheMultiverse")
 set(CPACK_PACKAGE_INSTALL_DIRECTORY "TheMultiverse")
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/VERSION" "${CPACK_PACKAGE_VERSION}\n")
 
 # Include runtime library dependencies for Debian packages.
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
@@ -83,6 +85,7 @@ endif()
 install(TARGETS MultiverseApp DESTINATION bin)
 install(FILES icon.png DESTINATION share/icons)
 install(FILES Multiverse.desktop DESTINATION share/applications)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/VERSION" DESTINATION share/TheMultiverse)
 
 # 3. Install your specific music files from rsc/music directory
 install(FILES 

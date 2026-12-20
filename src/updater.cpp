@@ -21,7 +21,7 @@
 namespace {
 #if defined(__linux__)
 const std::string MANIFEST_URL =
-    "https://raw.githubusercontent.com/Owenb135/THE-MULTIVERSE/main/upds/manifest.json";
+    "https://api.github.com/repos/Owenb135/THE-MULTIVERSE/contents/upds/manifest.json?ref=main";
 
 std::string parse_json_value(const std::string& json, const std::string& key) {
     size_t pos = json.find("\"" + key + "\"");
@@ -38,7 +38,6 @@ std::string parse_json_value(const std::string& json, const std::string& key) {
             value += json[pos];
             continue;
         }
-
         if (++pos >= json.size()) return "";
         switch (json[pos]) {
         case '"': value += '"'; break;
@@ -51,6 +50,30 @@ std::string parse_json_value(const std::string& json, const std::string& key) {
         case 't': value += '\t'; break;
         default: return "";
         }
+    }
+    return "";
+}
+
+std::string parse_json_object(const std::string& json, const std::string& key) {
+    const size_t key_position = json.find("\"" + key + "\"");
+    if (key_position == std::string::npos) return "";
+    const size_t start = json.find('{', key_position + key.size() + 2);
+    if (start == std::string::npos) return "";
+
+    bool in_string = false;
+    bool escaped = false;
+    size_t depth = 0;
+    for (size_t i = start; i < json.size(); ++i) {
+        const char ch = json[i];
+        if (in_string) {
+            if (escaped) escaped = false;
+            else if (ch == '\\') escaped = true;
+            else if (ch == '"') in_string = false;
+            continue;
+        }
+        if (ch == '"') in_string = true;
+        else if (ch == '{') ++depth;
+        else if (ch == '}' && --depth == 0) return json.substr(start, i - start + 1);
     }
     return "";
 }
@@ -159,18 +182,66 @@ int run_process(const std::vector<std::string>& arguments, std::string* output =
     return WIFEXITED(status) ? WEXITSTATUS(status) : 128;
 }
 
-bool download_file(const std::string& url, const std::string& destination) {
-    return run_process({"curl", "--fail", "--location", "--silent", "--show-error",
-                        "--retry", "2", "--connect-timeout", "10", "--max-time", "120",
-                        "--output", destination, url}) == 0;
+bool download_file(const std::string& url, const std::string& destination,
+                   bool is_manifest = false) {
+    std::vector<std::string> command = {
+        "curl", "--fail", "--location", "--silent", "--show-error",
+        "--retry", "2", "--connect-timeout", "10", "--max-time", "120"
+    };
+    if (is_manifest) {
+        command.insert(command.end(), {"--header", "Accept: application/vnd.github.raw",
+                                       "--header", "X-GitHub-Api-Version: 2022-11-28"});
+    }
+    command.insert(command.end(), {"--output", destination, url});
+    return run_process(command) == 0;
 }
 
-bool valid_deb_filename(const std::string& filename) {
-    if (filename.size() < 5 || filename.substr(filename.size() - 4) != ".deb") return false;
+bool valid_download_filename(const std::string& filename) {
+    if (filename.empty()) return false;
     for (unsigned char ch : filename) {
         if (!(std::isalnum(ch) || ch == '.' || ch == '_' || ch == '-')) return false;
     }
     return true;
+}
+
+void trim(std::string& value) {
+    while (!value.empty() && std::isspace(static_cast<unsigned char>(value.back()))) {
+        value.pop_back();
+    }
+    size_t first = 0;
+    while (first < value.size() && std::isspace(static_cast<unsigned char>(value[first]))) ++first;
+    value.erase(0, first);
+}
+
+bool read_version_file(const std::filesystem::path& path, std::string& version) {
+    std::ifstream input(path);
+    if (!input || !std::getline(input, version)) return false;
+    trim(version);
+    return !version.empty();
+}
+
+std::filesystem::path running_executable() {
+    std::error_code error;
+    const auto path = std::filesystem::read_symlink("/proc/self/exe", error);
+    return error ? std::filesystem::path{} : path;
+}
+
+std::string detect_linux_platform(const std::filesystem::path& executable) {
+    std::string owner;
+    if (run_process({"dpkg-query", "-S", executable.string()}, &owner) == 0) {
+        return "ubuntu_deb";
+    }
+    if (run_process({"rpm", "-qf", executable.string()}, &owner) == 0) {
+        return "rpm";
+    }
+
+    const auto install_root = executable.parent_path().parent_path();
+    std::string installed_version;
+    if (read_version_file(install_root / "share/TheMultiverse/VERSION", installed_version) &&
+        installed_version == get_version()) {
+        return "tar.gz";
+    }
+    return "";
 }
 
 bool trusted_download_url(const std::string& url) {
@@ -226,6 +297,192 @@ bool valid_update_package(const std::string& package_path, const std::string& ex
     return true;
 }
 
+bool valid_rpm_update_package(const std::string& package_path,
+                             const std::string& expected_version) {
+    std::string fields;
+    if (run_process({"rpm", "--query", "--package", "--queryformat",
+                     "%{NAME}\n%{VERSION}\n%{ARCH}\n", package_path}, &fields) != 0) {
+        std::cerr << "[Updater] Downloaded file is not a valid RPM package.\n";
+        return false;
+    }
+
+    std::istringstream input(fields);
+    std::string name, version, architecture, system_architecture;
+    if (!std::getline(input, name) || !std::getline(input, version) ||
+        !std::getline(input, architecture)) {
+        std::cerr << "[Updater] Could not read RPM package metadata.\n";
+        return false;
+    }
+    trim(name);
+    trim(version);
+    trim(architecture);
+    if (name != "themultiverse" || version != expected_version || architecture.empty()) {
+        std::cerr << "[Updater] The downloaded RPM identity or version does not match "
+                     "the update manifest.\n";
+        return false;
+    }
+
+    if (run_process({"rpm", "--eval", "%{_arch}"}, &system_architecture) != 0) {
+        std::cerr << "[Updater] Could not determine this system's RPM architecture.\n";
+        return false;
+    }
+    trim(system_architecture);
+    if (architecture != system_architecture && architecture != "noarch") {
+        std::cerr << "[Updater] RPM architecture " << architecture
+                  << " does not match this system (" << system_architecture << ").\n";
+        return false;
+    }
+    return true;
+}
+
+bool safe_tar_archive(const std::string& package_path,
+                      const std::filesystem::path& extraction_directory,
+                      const std::string& expected_version,
+                      std::filesystem::path& extracted_root) {
+    std::string members;
+    if (run_process({"tar", "--list", "--gzip", "--quoting-style=escape",
+                     "--file", package_path}, &members) != 0) {
+        std::cerr << "[Updater] Downloaded file is not a valid tar.gz archive.\n";
+        return false;
+    }
+    std::istringstream member_input(members);
+    std::string member;
+    while (std::getline(member_input, member)) {
+        if (member.empty() || member.find('\\') != std::string::npos) {
+            std::cerr << "[Updater] The tar.gz package contains an invalid archive path.\n";
+            return false;
+        }
+        const std::filesystem::path relative(member);
+        if (relative.is_absolute() || relative.has_root_name()) {
+            std::cerr << "[Updater] The tar.gz package contains an absolute archive path.\n";
+            return false;
+        }
+        for (const auto& component : relative) {
+            if (component == ".." || component == ".") {
+                std::cerr << "[Updater] The tar.gz package contains a path traversal entry.\n";
+                return false;
+            }
+        }
+    }
+
+    std::string detailed_members;
+    if (run_process({"tar", "--list", "--verbose", "--gzip", "--quoting-style=escape",
+                     "--file", package_path},
+                    &detailed_members) != 0) {
+        std::cerr << "[Updater] Could not inspect the tar.gz archive contents.\n";
+        return false;
+    }
+    std::istringstream detailed_input(detailed_members);
+    while (std::getline(detailed_input, member)) {
+        if (member.empty() || (member[0] != '-' && member[0] != 'd')) {
+            std::cerr << "[Updater] The tar.gz package contains unsupported file types.\n";
+            return false;
+        }
+    }
+
+    if (run_process({"tar", "--extract", "--gzip", "--file", package_path,
+                     "--directory", extraction_directory.string(),
+                     "--no-same-owner", "--no-same-permissions"}) != 0) {
+        std::cerr << "[Updater] Could not extract the tar.gz update archive.\n";
+        return false;
+    }
+
+    extracted_root = extraction_directory /
+        ("TheMultiverse-" + expected_version + "-Linux");
+    std::string archive_version;
+    if (!read_version_file(extracted_root / "share/TheMultiverse/VERSION", archive_version) ||
+        archive_version != expected_version ||
+        !std::filesystem::is_regular_file(extracted_root / "bin/MultiverseApp")) {
+        std::cerr << "[Updater] The tar.gz contents do not match the update manifest version.\n";
+        return false;
+    }
+    return true;
+}
+
+bool install_rpm_update(const std::string& package_path) {
+    std::vector<std::string> command;
+    if (std::filesystem::exists("/usr/bin/dnf")) {
+        command = {"/usr/bin/dnf", "install", "-y", "--", package_path};
+    } else if (std::filesystem::exists("/usr/bin/zypper")) {
+        command = {"/usr/bin/zypper", "--non-interactive", "--no-gpg-checks",
+                   "install", "--", package_path};
+    } else {
+        std::cerr << "[Updater] RPM updates require DNF or Zypper to resolve dependencies.\n";
+        return false;
+    }
+
+    if (geteuid() != 0) command.insert(command.begin(), "pkexec");
+    const int status = run_process(command);
+    if (status != 0) {
+        std::cerr << "[Updater] RPM installation failed (exit status " << status << ").\n";
+        return false;
+    }
+    return true;
+}
+
+bool install_tar_update(const std::filesystem::path& executable,
+                        const std::filesystem::path& extracted_root) {
+    const auto install_root = executable.parent_path().parent_path();
+    const auto parent = install_root.parent_path();
+    std::string installed_version;
+    if (!read_version_file(install_root / "share/TheMultiverse/VERSION", installed_version) ||
+        installed_version != get_version() || !std::filesystem::is_directory(install_root)) {
+        std::cerr << "[Updater] Could not verify this extracted installation.\n";
+        return false;
+    }
+    if (access(parent.c_str(), W_OK) != 0) {
+        std::cerr << "[Updater] The extracted installation is not writable by this user.\n";
+        return false;
+    }
+
+    const std::string suffix = ".multiverse-update-" + std::to_string(getpid());
+    const auto staged_root = parent / (install_root.filename().string() + suffix);
+    const auto backup_root = parent / (install_root.filename().string() + ".backup-" +
+                                       std::to_string(getpid()));
+    std::error_code error;
+    if (std::filesystem::exists(staged_root) || std::filesystem::exists(backup_root)) {
+        std::cerr << "[Updater] A previous update staging directory already exists.\n";
+        return false;
+    }
+
+    std::filesystem::copy(extracted_root, staged_root,
+                          std::filesystem::copy_options::recursive, error);
+    if (error) {
+        std::error_code cleanup_error;
+        std::filesystem::remove_all(staged_root, cleanup_error);
+        std::cerr << "[Updater] Could not stage the extracted update: "
+                  << error.message() << '\n';
+        return false;
+    }
+
+    std::filesystem::rename(install_root, backup_root, error);
+    if (error) {
+        std::filesystem::remove_all(staged_root);
+        std::cerr << "[Updater] Could not back up the current installation: "
+                  << error.message() << '\n';
+        return false;
+    }
+    std::filesystem::rename(staged_root, install_root, error);
+    if (error) {
+        std::error_code restore_error;
+        std::filesystem::rename(backup_root, install_root, restore_error);
+        std::filesystem::remove_all(staged_root);
+        std::cerr << "[Updater] Could not install the update: " << error.message() << '\n';
+        if (restore_error) {
+            std::cerr << "[Updater] Could not restore the previous installation: "
+                      << restore_error.message() << '\n';
+        }
+        return false;
+    }
+
+    std::filesystem::remove_all(backup_root, error);
+    if (error) {
+        std::cerr << "[Updater] Update installed, but could not remove backup "
+                  << backup_root << ": " << error.message() << '\n';
+    }
+    return true;
+}
+
 void handle_linux_updates() {
     std::cout << "[Updater] Checking for updates...\n";
     TemporaryDirectory temporary_directory;
@@ -235,7 +492,7 @@ void handle_linux_updates() {
     }
 
     const std::string manifest_path = temporary_directory.path() + "/manifest.json";
-    if (!download_file(MANIFEST_URL, manifest_path)) {
+    if (!download_file(MANIFEST_URL, manifest_path, true)) {
         std::cout << "[Updater] Could not reach the update manifest; continuing offline.\n\n";
         return;
     }
@@ -269,6 +526,27 @@ void handle_linux_updates() {
         return;
     }
 
+    const auto executable = running_executable();
+    const std::string platform = detect_linux_platform(executable);
+    if (platform.empty()) {
+        std::cerr << "[Updater] Automatic updates require an installed package or an "
+                     "extracted Linux archive with its VERSION marker.\n";
+        return;
+    }
+
+    const std::string platform_block = parse_json_object(manifest, platform);
+    if (platform_block.empty()) {
+        std::cerr << "[Updater] Update settings for " << platform
+                  << " are missing from the manifest.\n";
+        return;
+    }
+    const std::string download_url = parse_json_value(platform_block, "url");
+    const std::string filename = parse_json_value(platform_block, "filename");
+    if (!trusted_download_url(download_url) || !valid_download_filename(filename)) {
+        std::cerr << "[Updater] The manifest contains invalid or untrusted package settings.\n";
+        return;
+    }
+
     std::cout << "\n=============================================\n"
               << "UPDATE AVAILABLE: New version v" << latest_version << " is ready!\n";
     if (!release_notes.empty()) std::cout << "Changelog: " << release_notes << '\n';
@@ -281,39 +559,49 @@ void handle_linux_updates() {
         return;
     }
 
-    const size_t platform_position = manifest.find("\"ubuntu_deb\"");
-    const size_t block_start = platform_position == std::string::npos
-        ? std::string::npos : manifest.find('{', platform_position);
-    const size_t block_end = block_start == std::string::npos
-        ? std::string::npos : manifest.find('}', block_start);
-    if (block_end == std::string::npos) {
-        std::cerr << "[Updater] Debian package settings are missing from the manifest.\n";
-        return;
-    }
-    const std::string platform_block = manifest.substr(block_start, block_end - block_start + 1);
-    const std::string download_url = parse_json_value(platform_block, "url");
-    const std::string filename = parse_json_value(platform_block, "filename");
-    if (!trusted_download_url(download_url) || !valid_deb_filename(filename)) {
-        std::cerr << "[Updater] The manifest contains invalid or untrusted package download settings.\n";
-        return;
-    }
-
     const std::string package_path = temporary_directory.path() + "/" + filename;
-    std::cout << "[Updater] Downloading Debian package...\n";
+    std::cout << "[Updater] Downloading " << platform << " update...\n";
     if (!download_file(download_url, package_path)) {
-        std::cerr << "[Updater] Package download failed; the installed version was not changed.\n";
+        std::cerr << "[Updater] Update download failed; the installed version was not changed.\n";
         return;
     }
-    if (!valid_update_package(package_path, latest_version)) return;
 
-    std::cout << "[Updater] Starting the system package installer. Authenticate if prompted.\n";
-    const std::vector<std::string> install_command = geteuid() == 0
-        ? std::vector<std::string>{"/usr/bin/apt", "install", "-y", "--", package_path}
-        : std::vector<std::string>{"pkexec", "/usr/bin/apt", "install", "-y", "--", package_path};
-    const int install_status = run_process(install_command);
-    if (install_status != 0) {
-        std::cerr << "[Updater] Installation did not complete (exit status "
-                  << install_status << "); continuing with the installed version.\n";
+    if (platform == "ubuntu_deb") {
+        if (filename.size() < 4 || filename.substr(filename.size() - 4) != ".deb" ||
+            !valid_update_package(package_path, latest_version)) return;
+        std::cout << "[Updater] Starting the APT package installer. Authenticate if prompted.\n";
+        const std::vector<std::string> install_command = geteuid() == 0
+            ? std::vector<std::string>{"/usr/bin/apt", "install", "-y", "--", package_path}
+            : std::vector<std::string>{"pkexec", "/usr/bin/apt", "install", "-y", "--", package_path};
+        const int install_status = run_process(install_command);
+        if (install_status != 0) {
+            std::cerr << "[Updater] APT installation failed (exit status "
+                      << install_status << ").\n";
+            return;
+        }
+    } else if (platform == "rpm") {
+        if (filename.size() < 4 || filename.substr(filename.size() - 4) != ".rpm" ||
+            !valid_rpm_update_package(package_path, latest_version)) return;
+        std::cout << "[Updater] Starting the RPM package installer. Authenticate if prompted.\n";
+        if (!install_rpm_update(package_path)) return;
+    } else if (platform == "tar.gz") {
+        if (filename.size() < 7 || filename.substr(filename.size() - 7) != ".tar.gz") {
+            std::cerr << "[Updater] The archive filename is invalid.\n";
+            return;
+        }
+        const auto extraction_directory =
+            std::filesystem::path(temporary_directory.path()) / "extracted";
+        std::error_code error;
+        if (!std::filesystem::create_directory(extraction_directory, error) || error) {
+            std::cerr << "[Updater] Could not create the archive extraction directory: "
+                      << error.message() << '\n';
+            return;
+        }
+        std::filesystem::path extracted_root;
+        if (!safe_tar_archive(package_path, extraction_directory, latest_version, extracted_root) ||
+            !install_tar_update(executable, extracted_root)) return;
+    } else {
+        std::cerr << "[Updater] Unsupported Linux update platform: " << platform << ".\n";
         return;
     }
 
@@ -324,10 +612,16 @@ void handle_linux_updates() {
 #endif
 }
 
+#if defined(_WIN32)
+void handle_windows_updates();
+#endif
+
 void handle_automatic_updates() {
 #if defined(__linux__)
     handle_linux_updates();
+#elif defined(_WIN32)
+    handle_windows_updates();
 #else
-    std::cout << "[Updater] Automatic package updates are currently supported on Linux only.\n\n";
+    std::cout << "[Updater] Automatic updates are not supported on this platform.\n\n";
 #endif
 }

@@ -50,15 +50,14 @@ Cross-cutting:
 
 - Separate main and personality module menus
 - Background music via SFML (`rsc/music/`)
-- Optional self-update for compatible Debian/Ubuntu `.deb` installations
+- Optional self-update for Debian/Ubuntu `.deb`, RPM, extracted Linux archive, and Windows ZIP installations
 - Linux CPack outputs: `.deb`, `.rpm`, and `.tar.gz`
 
-The Linux updater checks the project manifest, validates the downloaded package's
-name, version, and architecture, then uses APT with an authentication prompt to
-install it. It requires internet access, `curl`, `dpkg-deb`, APT, and `pkexec`
-(plus an available PolicyKit authentication agent for graphical prompts).
-Updates are offered only when the manifest version is newer. Windows automatic
-updates are not currently supported.
+The updater checks the project manifest and only offers updates newer than the
+running app. Debian and RPM packages are validated before using APT or DNF/Zypper
+with an authentication prompt. Extracted Linux archives and Windows ZIP builds
+are updated in place only when their installation directory contains the version
+marker. Those installs must be writable by the current user.
 
 ---
 
@@ -68,7 +67,8 @@ updates are not currently supported.
 
 1. Download the package matching your distribution from [GitHub Releases](https://github.com/Owenb135/THE-MULTIVERSE/releases).
 2. Use `.deb` on Debian/Ubuntu, `.rpm` on RPM-based distributions, or `.tar.gz` for manual installation.
-   The automatic updater currently supports Debian/Ubuntu `.deb` installations only.
+   The updater supports package-managed Debian/Ubuntu and RPM installations,
+   writable extracted Linux archives, and writable extracted Windows ZIP builds.
 
 ### Manual Linux installation
 
@@ -121,7 +121,6 @@ For Windows users, download the latest main-branch build archive from
 
 1. Extract `TheMultiverse-Windows.zip`.
 2. Run `MultiverseApp.exe` from the extracted folder.
-3. Windows automatic in-app updates are not currently supported.
 
 ---
 
