@@ -48,6 +48,7 @@ jobs:
       with:
         name: TheMultiverse-Linux
         path: .build/build.*
+        include-hidden-files: true
 
   publish-linux:
     needs: build
