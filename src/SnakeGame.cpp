@@ -18,15 +18,16 @@ SnakeGame::SnakeGame()
 	AsyncKey::initTerminal();											// OS specific terminal setup
 	std::cout << Configs::CLEAR_DISPL << Configs::HIDE_CURSOR;
 	std::cout
-		<< "Snake Controls\n\n"
+		<< "🎄 SANTA'S SLEIGH SNAKE 🎄\n\n"
+		<< "Collect presents as the reindeer trail grows!\n\n"
 		<< "Key          Action\n"
 		<< "ARROW UP     Move Up\n"
 		<< "ARROW DOWN   Move Down\n"
 		<< "ARROW LEFT   Move Left\n"
 		<< "ARROW RIGHT  Move Right\n"
-		<< "ENTER        Restart Game (Only active on GAME OVER screen)\n"
-		<< "K            Instant Quit (Available at any time)\n\n"
-		<< "Starting game in 3 seconds..." << std::flush;
+		<< "ENTER        Restart the snowy run (after game over)\n"
+		<< "K            Return to the Christmas menu\n\n"
+		<< "The sleigh departs in 3 seconds..." << std::flush;
 	std::this_thread::sleep_for(std::chrono::seconds(3));
 	std::cout << Configs::CLEAR_DISPL << Configs::CURSOR_POS0;
 
@@ -255,7 +256,7 @@ void SnakeGame::drawBoard()
 {
 	ss.str("");
 	ss << Configs::CURSOR_POS0;
-	ss << "SCORE: " << score << "   |   Arrows = move   |   K = quit\n\n";
+	ss << "🎁 PRESENTS: " << score << "   |   Arrows = steer   |   K = leave\n\n";
 
 	for (uint16_t row = 0; row < Configs::BOARD_H; ++row)
 	{
@@ -266,9 +267,9 @@ void SnakeGame::drawBoard()
 
 	if (gameOver)
 	{
-		ss << "\n              G A M E   O V E R\n";
-		ss << "            Final Score: " << score << "\n";
-		ss << "     [ENTER] New Game        [K] Quit\n";
+		ss << "\n              S L E I G H   S T O P\n";
+		ss << "            Presents collected: " << score << "\n";
+		ss << "     [ENTER] Try Again        [K] Leave\n";
 	}
 
 	std::cout << ss.str() << std::flush;

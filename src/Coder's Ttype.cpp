@@ -75,13 +75,13 @@ void updateStreak(Data& d, const std::string& t) {
 }
 
 void showCalendar(const Data& d) {
-    std::cout << "\n=== CODING CALENDAR ===\n";
+    std::cout << "\n=== NORTH POLE CODING CALENDAR 🎄 ===\n";
 
     for (auto& [date, mins] : d.minutesPerDay) {
         std::cout << date << " : " << mins << " min\n";
     }
 
-    std::cout << "\nCurrent Streak: "
+    std::cout << "\nCurrent Workshop Streak: "
               << d.streak << " days\n";
 }
 
@@ -91,11 +91,11 @@ int CODERS_TTYPE() {
 
     std::string t = today();
 
-    std::cout << "=== CODING TIMER ===\n";
+    std::cout << "=== ELF WORKSHOP CODING TIMER 🎁 ===\n";
 
-    std::cout << "1. Start coding session\n";
-    std::cout << "2. Add manual minutes\n";
-    std::cout << "Choose: ";
+    std::cout << "1. Start a toy-workshop coding session\n";
+    std::cout << "2. Add workshop minutes manually\n";
+    std::cout << "Choose your holiday session: ";
 
     int choice;
     std::cin >> choice;
@@ -103,13 +103,13 @@ int CODERS_TTYPE() {
     int minutes = 0;
 
     if (choice == 1) {
-        std::cout << "Press ENTER to start...";
+        std::cout << "Press ENTER to start the workshop...";
         std::cin.ignore();
 
         std::cin.get();
         time_t start = time(nullptr);
 
-        std::cout << "Press ENTER to stop...";
+        std::cout << "Press ENTER when the toys are ready...";
         std::cin.get();
 
         time_t end = time(nullptr);
@@ -117,7 +117,7 @@ int CODERS_TTYPE() {
         minutes = (end - start) / 60;
     }
     else {
-        std::cout << "Enter minutes: ";
+        std::cout << "Enter workshop minutes: ";
         std::cin >> minutes;
     }
 
@@ -129,7 +129,7 @@ int CODERS_TTYPE() {
 
     showCalendar(data);
 
-    std::cout << "\nToday's minutes: "
+    std::cout << "\nToday's North Pole workshop minutes: "
               << data.minutesPerDay[t] << "\n";
 
     return 0;

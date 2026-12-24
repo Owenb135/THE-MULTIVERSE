@@ -54,10 +54,10 @@ private:
 		constexpr static std::string_view VISUALS[5] =
 		{
 			"  ",							// 0: free
-			"\U0001F7E9",					// 1: snake body  🟩
-			"\U0001F7E8",					// 2: snake head  🟨
-			"\U0001F7E5",					// 3: food block  🟥
-			"\U00002B1B",					// 4: border wall ⬛
+			"\U0001F7E9",					// 1: evergreen snake body
+			"\U0001F981",					// 2: reindeer snake head
+			"\U0001F381",					// 3: wrapped present
+			"\U00002744\U0000FE0F",			// 4: snowflake border
 		};
 
 		constexpr static int TICK_MS = 200;								// time (ms) between each snake step (constant speed)

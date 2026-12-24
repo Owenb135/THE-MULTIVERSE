@@ -13,11 +13,12 @@ TetrisX::TetrisX() : bag({ 1, 2, 3, 4, 5, 6, 7 })
 {
 	AsyncKey::initTerminal();														// OS specific terminal setup
 	std::cout << Configs::CLEAR_DISPL << Configs::HIDE_CURSOR;
-	std::cout << "TetriX is made by iibram, licensed with MIT, and has been upgraded by Owenb135\n";
+	std::cout << "🎄 HOLIDAY TETRISX: STACK THE GIFTS 🎄\n"
+		<< "TetrisX by iibram (MIT), upgraded by Owenb135.\n";
 	// clear all characters from the console and hide the cursor
 	std::this_thread::sleep_for(std::chrono::seconds(2));
 	std::cout
-		<< "TetrisX Controls\n\n"
+		<< "Christmas TetrisX Controls\n\n"
 		<< "Key          Action\n"
 		<< "ARROW UP    Rotate Clockwise\n"
 		<< "ARROW LEFT  Move Left (Decoupled input)\n"
@@ -25,7 +26,7 @@ TetrisX::TetrisX() : bag({ 1, 2, 3, 4, 5, 6, 7 })
 		<< "ARROW DOWN  Soft Drop (Rapid-fire enabled, auto-decouples upon impact)\n"
 		<< "ENTER       Restart Game (Only active on GAME OVER screen)\n"
 		<< "K         Instant Quit (Available at any time)\n\n"
-		<< "Starting game in 5 seconds..." << std::flush;
+		<< "The toy workshop opens in 5 seconds..." << std::flush;
 	std::this_thread::sleep_for(std::chrono::seconds(5));
 	std::cout << Configs::CLEAR_DISPL << Configs::CURSOR_POS0;
 

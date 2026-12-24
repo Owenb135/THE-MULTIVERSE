@@ -34,12 +34,13 @@ int start() {
     string author = "Owenb135/Owen0963";
     
     cout << R"(
- ██████╗ ███████╗██████╗ ████████╗██████╗ ██████╗     ████████╗█████╗ ███████╗██╗  ██╗███████╗
-██╔══██╗██╔════╝██╔══██╗╚══██╔══╝██╔══██╗██╔══██╗    ╚══██╔══╝██╔══██╗██╔════╝██║ ██╔╝██╔════╝
-██████╔╝█████╗  ██████╔╝   ██║   ██║  ██║██████╔╝       ██║   ███████║███████╗█████╔╝ ███████╗
-██╔══██╗██╔══╝  ██╔═══╝    ██║   ██║  ██║██╔══██╗       ██║   ██╔══██║╚════██║██╔═██╗ ╚════██║
-██║  ██║███████╗██║        ██║   ╚██████╔╝██║  ██║      ██║   ██║  ██║███████║██║  ██╗███████║
-╚═╝  ╚═╝╚══════╝╚═╝        ╚═╝    ╚═════╝ ╚═╝  ╚═╝      ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝
+               ⭐
+              /\
+             /🎄\
+            /🎁🎄\
+           /🎄🎄🎄\
+              ||
+       REINDEER TASKS
 )";
                     
     cout << "\n                               Version " << version << " by " << author << "\n";
@@ -52,19 +53,19 @@ void tasks() {
 
     while (true) {
         cout << "\n===============================\n";
-        cout << "         🦖 REPTOR TASKS       \n";
+        cout << "       🎄 REINDEER TASKS 🎄   \n";
         cout << "===============================\n";
 
         if (list.empty()) {
-            cout << "[Your task list is empty!]\n";
+            cout << "[The reindeer have no delivery tasks yet!]\n";
         } else {
             for (size_t i = 0; i < list.size(); ++i) {
                 cout << "[" << i + 1 << "] " << list[i] << "\n";
             }
         }
 
-        cout << "\nCommands: 'add [task]', 'done [number]', 'exit'\n";
-        cout << "Enter command: ";
+        cout << "\nNorth Pole commands: 'add [task]', 'done [number]', 'exit'\n";
+        cout << "Enter a workshop command: ";
         
         string fullInput;
         getline(cin >> ws, fullInput);
@@ -79,29 +80,29 @@ void tasks() {
             if (!taskDetails.empty()) {
                 list.push_back(taskDetails);
                 saveTasks(list);
-                cout << "➕ Task added!\n";
+                cout << "🎁 Delivery task added to Santa's list!\n";
             }
         } 
         else if (command == "done") {
             int id;
             if (ss >> id) {
                 if (id > 0 && id <= static_cast<int>(list.size())) {
-                    cout << "✔ Completed: " << list[id - 1] << "\n";
+                    cout << "✅ Delivery complete: " << list[id - 1] << "\n";
                     list.erase(list.begin() + (id - 1));
                     saveTasks(list);
                 } else {
-                    cout << "❌ Invalid task number.\n";
+                    cout << "❄️  No task with that number.\n";
                 }
             }
         } 
         else if (command == "exit") {
-            cout << "Returning to main menu...\n";
+            cout << "The reindeer are heading home to the Christmas menu...\n";
             this_thread::sleep_for(chrono::seconds(1));
             system("clear");
             return;
         } 
         else {
-            cout << "❌ Unknown command. Try 'add', 'done', or 'exit'.\n";
+            cout << "☃️  Unknown workshop command. Try 'add', 'done', or 'exit'.\n";
         }
 
         this_thread::sleep_for(chrono::seconds(1));

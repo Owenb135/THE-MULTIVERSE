@@ -10,6 +10,7 @@ void TetrisX::drawBoard()
 	{
 		// set cursor to position 0
 		ss << Configs::CURSOR_POS0;
+		ss << "🎄 CHRISTMAS TETRISX: GIFT STACK 🎁\n";
 
 		// temporary FlatBlock
 		FlatBlock nextBlock = Configs::FLAT_BLOCKS[nextID - 1];

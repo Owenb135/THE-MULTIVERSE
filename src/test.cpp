@@ -64,7 +64,7 @@ std::string bar(int value, int maxValue, int width = 20) {
 bool read_choice(int lo, int hi, int& out) {
     std::string token;
     while (true) {
-        std::cout << "> " << std::flush;
+        std::cout << "❄️ > " << std::flush;
         if (!(std::cin >> token)) return false;
         try {
             std::size_t used = 0;
@@ -76,7 +76,7 @@ bool read_choice(int lo, int hi, int& out) {
         } catch (const std::exception&) {
             // not a number: fall through to the hint below
         }
-        std::cout << "Please enter a number from " << lo << " to " << hi << ".\n";
+        std::cout << "Please enter a North Pole choice from " << lo << " to " << hi << ".\n";
     }
 }
 
@@ -115,12 +115,12 @@ struct Enemy {
 };
 
 const EnemyType kEnemies[] = {
-    {"Slime",    28,  4,  8, 12,  4},
-    {"Goblin",   42,  6, 11, 18,  6},
-    {"Skeleton", 58,  8, 13, 26,  9},
-    {"Orc",      80, 10, 16, 38, 14},
+    {"Snow Sprite",       28,  4,  8, 12,  4},
+    {"Mischievous Elf",   42,  6, 11, 18,  6},
+    {"Gingerbread Golem", 58,  8, 13, 26,  9},
+    {"Snow Ogre",         80, 10, 16, 38, 14},
 };
-const EnemyType kBoss = {"Dragon", 110, 9, 15, 100, 50};
+const EnemyType kBoss = {"Frost Dragon", 110, 9, 15, 100, 50};
 
 Enemy spawn_enemy(int wave) {
     const bool boss = (wave % kBossEvery == 0);
@@ -148,31 +148,31 @@ enum class Outcome { Won, Lost, Fled, Quit };
 void draw_battle(const Player& p, const Enemy& e, int wave,
                  const std::vector<std::string>& log, bool showMenu) {
     clear_screen();
-    std::cout << "============ WAVE " << wave << (e.boss ? "  -  BOSS FIGHT" : "") << " ============\n\n";
+    std::cout << "❄️  FROSTY WAVE " << wave << (e.boss ? "  -  ICE BOSS" : "") << " ❄️\n\n";
     std::cout << " " << e.name << "\n"
               << "   HP " << bar(e.hp, e.maxHp) << " " << e.hp << "/" << e.maxHp << "\n\n";
     std::cout << " You (Lv " << p.level << ")\n"
               << "   HP " << bar(p.hp, p.maxHp) << " " << p.hp << "/" << p.maxHp << "\n"
               << "   XP " << p.xp << "/" << p.xpToNext
-              << "   Potions: " << p.potions << "   Gold: " << p.gold << "\n\n";
+              << "   Cocoa flasks: " << p.potions << "   Toy-fund gold: " << p.gold << "\n\n";
 
     for (const std::string& line : log) std::cout << "  " << line << "\n";
     if (!log.empty()) std::cout << "\n";
 
     if (showMenu) {
-        std::cout << "------------------------------------------\n"
+        std::cout << "🎄 -------------------------------------- 🎄\n"
                   << " [1] Attack        95% hit, 10% crit (x2)\n"
-                  << " [2] Power Strike  50% hit, 2.5x damage\n"
+                  << " [2] Candy-Cane Strike  50% hit, 2.5x damage\n"
                   << " [3] Defend        take half damage, heal " << kDefendHeal << " HP\n"
-                  << " [4] Use Potion    +" << kPotionHeal << " HP\n"
-                  << " [5] Flee          50% chance" << (e.boss ? " (not against a boss!)" : "") << "\n\n";
+                  << " [4] Sip Cocoa     +" << kPotionHeal << " HP\n"
+                  << " [5] Dash through snow  50% chance" << (e.boss ? " (not against an ice boss!)" : "") << "\n\n";
     }
 }
 
 Outcome battle(Player& p, Enemy& e, int wave) {
     std::vector<std::string> log;
-    log.push_back(e.boss ? "The mighty " + e.name + " blocks your path!"
-                         : "A wild " + e.name + " appears!");
+    log.push_back(e.boss ? "The mighty " + e.name + " guards the North Pole!"
+                         : "A snowy " + e.name + " appears!");
 
     while (true) {
         draw_battle(p, e, wave, log, true);
@@ -201,7 +201,7 @@ Outcome battle(Player& p, Enemy& e, int wave) {
                 if (chance(50)) {
                     const int dmg = roll(p.minAtk, p.maxAtk) * 5 / 2;
                     e.hp = std::max(0, e.hp - dmg);
-                    log.push_back("POWER STRIKE! The " + e.name + " takes " + std::to_string(dmg) + " damage!");
+                    log.push_back("CANDY-CANE CRUSH! The " + e.name + " takes " + std::to_string(dmg) + " damage!");
                 } else {
                     log.push_back("Your power strike misses completely!");
                 }
@@ -216,26 +216,26 @@ Outcome battle(Player& p, Enemy& e, int wave) {
             }
             if (choice == 4) {
                 if (p.potions == 0) {
-                    std::cout << "You have no potions left!\n";
+                    std::cout << "Your cocoa flask is empty!\n";
                     continue;
                 }
                 if (p.hp == p.maxHp) {
-                    std::cout << "You are already at full health.\n";
+                    std::cout << "You're already as merry as can be!\n";
                     continue;
                 }
                 const int healed = std::min(kPotionHeal, p.maxHp - p.hp);
                 p.hp += healed;
                 --p.potions;
-                log.push_back("You drink a potion and recover " + std::to_string(healed) + " HP.");
+                log.push_back("You sip warm cocoa and recover " + std::to_string(healed) + " HP.");
                 break;
             }
             // choice == 5
             if (e.boss) {
-                std::cout << "There is no escaping a boss!\n";
+                std::cout << "The icy boss blocks every path through the snow!\n";
                 continue;
             }
             if (chance(50)) {
-                draw_battle(p, e, wave, {"You got away safely!"}, false);
+                draw_battle(p, e, wave, {"You dashed safely through the snow!"}, false);
                 return Outcome::Fled;
             }
             log.push_back("You failed to escape!");
@@ -243,7 +243,7 @@ Outcome battle(Player& p, Enemy& e, int wave) {
         }
 
         if (e.hp <= 0) {
-            log.push_back("The " + e.name + " is defeated!");
+            log.push_back("The " + e.name + " is sent home for the holidays!");
             draw_battle(p, e, wave, log, false);
             return Outcome::Won;
         }
@@ -251,10 +251,10 @@ Outcome battle(Player& p, Enemy& e, int wave) {
         // ----- enemy turn -----
         if (chance(85)) {
             int dmg = roll(e.minAtk, e.maxAtk);
-            std::string verb = " hits you";
+            std::string verb = " pelts you with snow";
             if (e.boss && chance(20)) {
                 dmg *= 2;
-                verb = " breathes fire at you";
+                verb = " blasts you with icy wind";
             }
             if (defending) dmg = (dmg + 1) / 2;
             p.hp = std::max(0, p.hp - dmg);
@@ -265,7 +265,7 @@ Outcome battle(Player& p, Enemy& e, int wave) {
         }
 
         if (p.hp <= 0) {
-            log.push_back("You collapse...");
+            log.push_back("You collapse into a soft snowdrift...");
             draw_battle(p, e, wave, log, false);
             return Outcome::Lost;
         }
@@ -278,11 +278,11 @@ Outcome battle(Player& p, Enemy& e, int wave) {
 void award_victory(Player& p, const Enemy& e) {
     p.xp += e.xp;
     p.gold += e.gold;
-    std::cout << "  +" << e.xp << " XP, +" << e.gold << " gold\n";
+    std::cout << "  +" << e.xp << " XP, +" << e.gold << " gold for the toy fund\n";
 
     if (p.potions < kMaxPotions && chance(25)) {
         ++p.potions;
-        std::cout << "  The " << e.name << " dropped a potion!\n";
+        std::cout << "  The " << e.name << " left behind a warm cocoa!\n";
     }
 
     while (p.xp >= p.xpToNext) {
@@ -293,39 +293,39 @@ void award_victory(Player& p, const Enemy& e) {
         p.maxAtk += 3;
         p.hp = std::min(p.maxHp, p.hp + 30);
         p.xpToNext = 30 + 20 * (p.level - 1);
-        std::cout << "  LEVEL UP! You are now level " << p.level << " (max HP " << p.maxHp
+        std::cout << "  HOLIDAY LEVEL UP! You are now level " << p.level << " (max HP " << p.maxHp
                   << ", attack " << p.minAtk << "-" << p.maxAtk << ")\n";
     }
 
     const int rest = std::min(p.maxHp / 5, p.maxHp - p.hp);
     if (rest > 0) {
         p.hp += rest;
-        std::cout << "  You catch your breath (+" << rest << " HP).\n";
+        std::cout << "  You warm up by the workshop fire (+" << rest << " HP).\n";
     }
 }
 
 // Returns false if the player wants to end the run (or input was closed).
 bool camp(Player& p, int nextWave) {
     while (true) {
-        std::cout << "\n------------------ CAMP ------------------\n"
-                  << " HP " << p.hp << "/" << p.maxHp << "   Potions: " << p.potions
-                  << "   Gold: " << p.gold << "\n"
-                  << " [1] Continue to wave " << nextWave
-                  << (nextWave % kBossEvery == 0 ? "  (BOSS!)" : "") << "\n"
-                  << " [2] Buy a potion (" << kPotionPrice << " gold)\n"
-                  << " [3] End this run\n";
+        std::cout << "\n🎄 -------- NORTH POLE WORKSHOP -------- 🎄\n"
+                  << " HP " << p.hp << "/" << p.maxHp << "   Cocoa flasks: " << p.potions
+                  << "   Toy-fund gold: " << p.gold << "\n"
+                  << " [1] Venture into snowy wave " << nextWave
+                  << (nextWave % kBossEvery == 0 ? "  (ICE BOSS!)" : "") << "\n"
+                  << " [2] Refill cocoa (" << kPotionPrice << " gold)\n"
+                  << " [3] End this holiday run\n";
         int choice = 0;
         if (!read_choice(1, 3, choice)) return false;
 
         if (choice == 1) return true;
         if (choice == 3) return false;
 
-        if (p.potions >= kMaxPotions)      std::cout << "You can't carry any more potions.\n";
-        else if (p.gold < kPotionPrice)    std::cout << "Not enough gold.\n";
+        if (p.potions >= kMaxPotions)      std::cout << "Your pack is full of cocoa flasks.\n";
+        else if (p.gold < kPotionPrice)    std::cout << "Not enough toy-fund gold.\n";
         else {
             p.gold -= kPotionPrice;
             ++p.potions;
-            std::cout << "You bought a potion.\n";
+            std::cout << "You packed a fresh cocoa flask.\n";
         }
     }
 }
@@ -339,10 +339,10 @@ void rpg_game() {
     static int bestWave = 0; // best result of this session
 
     clear_screen();
-    std::cout << "=============== TEXT RPG ===============\n\n"
-              << "Survive as many waves as you can.\n"
+    std::cout << "🎄 =========== NORTH POLE RPG =========== 🎄\n\n"
+              << "Protect Santa's workshop through as many frosty waves as you can.\n"
               << "Type a number and press Enter to choose an action.\n"
-              << "Every " << kBossEvery << "th wave is a boss - stock up on potions!\n";
+              << "Every " << kBossEvery << "th wave brings an ice boss - pack cocoa!\n";
     pause_ms(2500);
 
     do {
@@ -357,7 +357,7 @@ void rpg_game() {
             if (outcome == Outcome::Quit) return;
 
             if (outcome == Outcome::Lost) {
-                ending = "You were defeated by the " + enemy.name + " on wave " + std::to_string(wave) + ".";
+                ending = "The " + enemy.name + " overcame you on snowy wave " + std::to_string(wave) + ".";
                 break;
             }
             if (outcome == Outcome::Fled) {
@@ -369,7 +369,7 @@ void rpg_game() {
             award_victory(player, enemy);
             ++wave;
             if (!camp(player, wave)) {
-                ending = "You decided to end your adventure.";
+                ending = "You finished your holiday adventure at the workshop.";
                 break;
             }
         }
@@ -377,13 +377,13 @@ void rpg_game() {
         const int cleared = wave - 1; // waves that were actually won
         bestWave = std::max(bestWave, cleared);
 
-        std::cout << "\n=============== GAME OVER ===============\n"
+        std::cout << "\n🎁 ============ WINTER'S END ============ 🎁\n"
                   << ending << "\n"
                   << "Waves cleared: " << cleared << "   Level: " << player.level
                   << "   Gold: " << player.gold << "\n"
                   << "Best this session: " << bestWave << " waves\n\n";
-    } while (ask_yes_no("Play again?"));
+    } while (ask_yes_no("Play another holiday wave?"));
 
-    std::cout << "Thanks for playing! Returning to main menu...\n";
+    std::cout << "Thanks for helping the North Pole! Returning to the Christmas menu...\n";
     pause_ms(1200);
 }

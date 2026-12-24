@@ -101,11 +101,12 @@ void advance(State& state) {
 PongGame::PongGame() {
 	AsyncKey::initTerminal();
 	std::cout << Configs::CLEAR_DISPL << Configs::HIDE_CURSOR
-		<< "Pong is a two-dimensional paddle game against the computer.\n"
+		<< "🎄 CHRISTMAS PONG: SNOWBALL RALLY 🎄\n\n"
+		<< "Return Santa's snowball past the elf's paddle!\n"
 		<< "W / S         Move your paddle\n"
-		<< "ENTER         Restart after a match\n"
-		<< "K             Quit to the main menu\n\n"
-		<< "Starting game in 3 seconds..." << std::flush;
+		<< "ENTER         Start a new rally after the match\n"
+		<< "K             Return to the Christmas menu\n\n"
+		<< "The sleigh takes off in 3 seconds..." << std::flush;
 	std::this_thread::sleep_for(std::chrono::seconds(3));
 	std::cout << Configs::CLEAR_DISPL << Configs::CURSOR_POS0;
 	initNewGame();
@@ -128,12 +129,14 @@ void PongGame::initNewGame() {
 void PongGame::setBoard() {
 	board.fill(0);
 	for (int col = 0; col < pong::kBoardWidth; ++col) {
-		board[idx(0, col)] = 4;
-		board[idx(pong::kBoardHeight - 1, col)] = 4;
+		const uint8_t candyCane = col % 2 == 0 ? 4 : 5;
+		board[idx(0, col)] = candyCane;
+		board[idx(pong::kBoardHeight - 1, col)] = candyCane;
 	}
 	for (int row = 0; row < pong::kBoardHeight; ++row) {
-		board[idx(row, 0)] = 4;
-		board[idx(row, pong::kBoardWidth - 1)] = 4;
+		const uint8_t candyCane = row % 2 == 0 ? 4 : 5;
+		board[idx(row, 0)] = candyCane;
+		board[idx(row, pong::kBoardWidth - 1)] = candyCane;
 	}
 }
 
@@ -207,10 +210,10 @@ void PongGame::drawBoard() {
 	board[idx(state.ballY, state.ballX)] = 3;
 
 	ss << Configs::CURSOR_POS0
-		<< "PONG     YOU: " << state.leftScore
-		<< "     COMPUTER: " << state.rightScore << "\n"
+		<< "🎄 SNOWBALL RALLY   YOU: " << state.leftScore
+		<< "     ELF: " << state.rightScore << "\n"
 		<< "W/S: move paddle     First to " << pong::kWinningScore
-		<< "     K: quit\n\n";
+		<< "     K: leave the North Pole\n\n";
 
 	for (int row = 0; row < pong::kBoardHeight; ++row) {
 		for (int col = 0; col < pong::kBoardWidth; ++col) {
@@ -226,9 +229,9 @@ void PongGame::drawBoard() {
 	}
 
 	if (state.gameOver) {
-		ss << "\n              G A M E   O V E R\n"
-			<< (state.leftScore >= pong::kWinningScore ? "            YOU WIN!\n" : "          COMPUTER WINS!\n")
-			<< "     [ENTER] New Game        [K] Quit\n";
+		ss << "\n              R A L L Y   O V E R\n"
+			<< (state.leftScore >= pong::kWinningScore ? "       🎁 YOU WIN THE GIFT!\n" : "       THE ELF WINS THIS RALLY!\n")
+			<< "     [ENTER] Play Again        [K] Leave\n";
 	}
 
 	std::cout << ss.str() << std::flush;
