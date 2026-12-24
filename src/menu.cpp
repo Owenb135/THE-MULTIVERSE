@@ -14,6 +14,7 @@ void showMenu() {
   std::cout << "│  [5] Coder's Ttype                      │\n";
   std::cout << "│  [6] TetrisX                            │\n";
   std::cout << "│  [7] Snake                              │\n";
+  std::cout << "│  [8] Pong                               │\n";
   std::cout << "│  [0] Exit Program                       │\n";
   std::cout << "└─────────────────────────────────────────┘\n\n";
   std::cout << "Enter selection index: ";

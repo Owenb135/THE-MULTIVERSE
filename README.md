@@ -36,6 +36,7 @@ Main menu:
 - **[5] Coder's Ttype** — typing-oriented module
 - **[6] TetrisX** - A Tetris game created by [@iibram](https://github.com/iibram) and upgraded by [@Owenb135](https://github.com/Owenb135)
 - **[7] Snake** - A simple Snake game using the same style as **TetrisX**
+- **[8] Pong** — play to 20 points against a computer-controlled paddle with W/S controls
 
 Personality submenu:
 
