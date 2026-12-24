@@ -1,6 +1,6 @@
 {
-  "latest_version": "1.4.9",
-  "release_notes": "Version 1.4.9 adds RPM, extracted archive, and Windows ZIP update support alongside Debian package updates.",
+  "latest_version": "1.5.0",
+  "release_notes": "Version 1.5.0 adds Pong and the Christmas-themed game update.",
   "platforms": {
     "ubuntu_deb": {
       "url": "https://github.com/Owenb135/THE-MULTIVERSE/releases/download/latest/build.deb",
