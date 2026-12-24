@@ -1,6 +1,6 @@
 {
-  "latest_version": "1.5.0",
-  "release_notes": "Version 1.5.0 adds Pong and the Christmas-themed game update.",
+  "latest_version": "1.5.1",
+  "release_notes": "Version 1.5.1 adds the final Christmas trailer and seasonal game updates.",
   "platforms": {
     "ubuntu_deb": {
       "url": "https://github.com/Owenb135/THE-MULTIVERSE/releases/download/latest/build.deb",

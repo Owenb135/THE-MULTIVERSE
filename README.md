@@ -11,6 +11,14 @@ This seasonal edition brings Christmas visuals and copy to the menus and mini-ga
 
 ---
 
+## Christmas Trailer
+
+The preview plays inline; select it to open the full-resolution trailer:
+
+[![Auto-playing Christmas trailer preview](Screenshots/christmas-trailer-preview.gif)](https://github.com/user-attachments/assets/a3841621-093e-4730-9ae2-676949929d73)
+
+---
+
 ## 📌 About the Project
 
 This project is a **stable-stage multi-game program** built in C++, with a seasonal Christmas presentation.

@@ -44,20 +44,33 @@ private:
 		constexpr static uint16_t BOARD_W = COLS + 2;						// + left/right border
 		constexpr static uint16_t BOARD_H = ROWS + 2;						// + top/bottom border
 		constexpr static uint32_t SIZE = static_cast<uint32_t>(BOARD_W) * BOARD_H;
+		static constexpr uint16_t borderOffset(uint16_t row, uint16_t col)
+		{
+			if (row == 0) return col;
+			if (col == BOARD_W - 1) return BOARD_W + row - 1;
+			if (row == BOARD_H - 1)
+				return BOARD_W + BOARD_H - 1 + BOARD_W - 2 - col;
+			return 2 * BOARD_W + BOARD_H - 2 + BOARD_H - 2 - row;
+		}
 
 		constexpr static std::string_view CURSOR_POS0 = "\033[H";			// ANSI Code: move cursor to pos 0
 		constexpr static std::string_view CLEAR_DISPL = "\033[2J";		// ANSI Code: clear console
 		constexpr static std::string_view HIDE_CURSOR = "\033[?25l";		// ANSI Code: hide cursor
 		constexpr static std::string_view SHOW_CURSOR = "\033[?25h";		// ANSI Code: show cursor
 
-		// Visualization of a cell. Access: VISUALS[ cell id ]
+		// Match TetrisX's colored square-block sprites.
 		constexpr static std::string_view VISUALS[5] =
 		{
 			"  ",							// 0: free
 			"\U0001F7E9",					// 1: evergreen snake body
-			"\U0001F981",					// 2: reindeer snake head
-			"\U0001F381",					// 3: wrapped present
-			"\U00002744\U0000FE0F",			// 4: snowflake border
+			"\U0001F7E5",					// 2: distinct red snake head
+			"\U0001F7E8",					// 3: gold present
+			"\U0001F7E5",					// 4: rendered from BORDER_VISUALS
+		};
+		constexpr static std::string_view BORDER_VISUALS[2] =
+		{
+			"\U0001F7E5",					// candy-apple red
+			"\U00002B1C",					// snow white
 		};
 
 		constexpr static int TICK_MS = 200;								// time (ms) between each snake step (constant speed)
