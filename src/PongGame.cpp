@@ -50,7 +50,14 @@ void movePlayer(State& state, PlayerMove move) {
 	state.leftPaddleY = std::clamp(state.leftPaddleY + delta, 1, maxPaddleY);
 }
 
-void moveBot(State& state) {
+bool botMakesError(int percentileRoll) {
+	return percentileRoll >= 0 && percentileRoll < kBotErrorPercent;
+}
+
+void moveBot(State& state, int percentileRoll) {
+	if (botMakesError(percentileRoll))
+		return;
+
 	const int center = (kBoardHeight - kPaddleHeight) / 2;
 	const int maxPaddleY = kBoardHeight - kPaddleHeight - 1;
 	const int target = std::clamp(
@@ -193,7 +200,8 @@ void PongGame::updatePlayerPaddle() {
 }
 
 void PongGame::updateGame() {
-	pong::moveBot(state);
+	std::uniform_int_distribution<int> errorRoll(0, 99);
+	pong::moveBot(state, errorRoll(rng));
 	pong::advance(state);
 }
 

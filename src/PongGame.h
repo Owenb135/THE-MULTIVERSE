@@ -4,6 +4,7 @@
 
 #include <array>
 #include <cstdint>
+#include <random>
 #include <sstream>
 #include <string_view>
 
@@ -14,8 +15,9 @@ inline constexpr int kBoardHeight = 18;
 inline constexpr int kPaddleHeight = 4;
 inline constexpr int kLeftPaddleX = 2;
 inline constexpr int kRightPaddleX = kBoardWidth - 3;
-inline constexpr int kWinningScore = 5;
+inline constexpr int kWinningScore = 20;
 inline constexpr int kPlayerRowsPerPress = 2;
+inline constexpr int kBotErrorPercent = 35;
 
 enum class PlayerMove { Up, Down };
 
@@ -33,7 +35,8 @@ struct State {
 
 void reset(State& state);
 void movePlayer(State& state, PlayerMove move);
-void moveBot(State& state);
+bool botMakesError(int percentileRoll);
+void moveBot(State& state, int percentileRoll);
 void advance(State& state);
 
 } // namespace pong
@@ -58,6 +61,7 @@ private:
 
 	pong::State state;
 	std::array<uint8_t, pong::kBoardWidth * pong::kBoardHeight> board{};
+	std::mt19937 rng{std::random_device{}()};
 	std::stringstream ss;
 	bool isRunning = true;
 	int ballFrame = 0;
