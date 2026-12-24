@@ -221,3 +221,7 @@ Pick a difficulty, from a gentle 1 to 50 up to a four-digit gift-lock code, and 
 <img src="Screenshots/rpg-battle.png" alt="RPG Battle" width="600">
 
 A wild Goblin appears in Wave 1. Attack, defend, drink a potion or run away, and every choice can change the fight.
+
+## Post-Christmas Cleanup
+
+To remove the Christmas theme while keeping Pong, revert [PR #64](https://github.com/Owenb135/THE-MULTIVERSE/pull/64) first, then [PR #62](https://github.com/Owenb135/THE-MULTIVERSE/pull/62). PR #62 is the broad seasonal reskin; PR #64 adds the Snake holiday visuals, trailer preview, and version 1.5.1. Keep [PR #61](https://github.com/Owenb135/THE-MULTIVERSE/pull/61) for the Pong game. Revert PR #61 too only if you want Pong removed.
