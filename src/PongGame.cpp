@@ -42,13 +42,21 @@ void reset(State& state) {
 	state = State{};
 }
 
+void movePlayer(State& state, PlayerMove move) {
+	const int maxPaddleY = kBoardHeight - kPaddleHeight - 1;
+	const int delta = move == PlayerMove::Up
+		? -kPlayerRowsPerPress
+		: kPlayerRowsPerPress;
+	state.leftPaddleY = std::clamp(state.leftPaddleY + delta, 1, maxPaddleY);
+}
+
 void moveBot(State& state) {
 	const int center = (kBoardHeight - kPaddleHeight) / 2;
 	const int maxPaddleY = kBoardHeight - kPaddleHeight - 1;
 	const int target = std::clamp(
 		state.ballVelocityX > 0 ? state.ballY - kPaddleHeight / 2 : center,
 		1, maxPaddleY);
-	state.rightPaddleY += std::clamp(target - state.rightPaddleY, -2, 2);
+	state.rightPaddleY += std::clamp(target - state.rightPaddleY, -1, 1);
 }
 
 void advance(State& state) {
@@ -178,11 +186,10 @@ void PongGame::processInput() {
 }
 
 void PongGame::updatePlayerPaddle() {
-	const int maxPaddleY = pong::kBoardHeight - pong::kPaddleHeight - 1;
 	if (AsyncKey::isPressed(AsyncKey::Key::W))
-		state.leftPaddleY = std::max(1, state.leftPaddleY - 1);
+		pong::movePlayer(state, pong::PlayerMove::Up);
 	if (AsyncKey::isPressed(AsyncKey::Key::S))
-		state.leftPaddleY = std::min(maxPaddleY, state.leftPaddleY + 1);
+		pong::movePlayer(state, pong::PlayerMove::Down);
 }
 
 void PongGame::updateGame() {

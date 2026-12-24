@@ -15,6 +15,9 @@ inline constexpr int kPaddleHeight = 4;
 inline constexpr int kLeftPaddleX = 2;
 inline constexpr int kRightPaddleX = kBoardWidth - 3;
 inline constexpr int kWinningScore = 5;
+inline constexpr int kPlayerRowsPerPress = 2;
+
+enum class PlayerMove { Up, Down };
 
 struct State {
 	int leftPaddleY = (kBoardHeight - kPaddleHeight) / 2;
@@ -29,6 +32,7 @@ struct State {
 };
 
 void reset(State& state);
+void movePlayer(State& state, PlayerMove move);
 void moveBot(State& state);
 void advance(State& state);
 
