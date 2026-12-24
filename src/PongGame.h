@@ -57,7 +57,6 @@ private:
 	std::stringstream ss;
 	bool isRunning = true;
 	int ballFrame = 0;
-	int botFrame = 0;
 
 	void initNewGame();
 	void setBoard();
