@@ -74,8 +74,8 @@ private:
 		constexpr static std::string_view VISUALS[14] =
 		{
 			"  ",																								// free	[0]			 : "  "
-			"\U0001F7E5", "\U0001F7E9", "\U0001F7E6", "\U0001F7E7", "\U0001F7EA", "\U0001F7E8", "\U0001F7EB",	// blocks [1..7]	 : 🟥🟩🟦🟧🟪🟨🟫
-			"\U0001F4A5", "\U0001F4A2",																			// completions [8,9] : 💥💢
+			"\U0001F7E5", "\U0001F7E9", "\U0001F7E8", "\U00002B1C", "\U0001F7E6", "\U0001F7E5", "\U0001F7E9",	// holiday colors: red, evergreen, gold, snow and ice
+			"\U00002728", "\U0001F384",																			// line-clear sparkle and Christmas tree
 			"\U00002503", "\U00002517", "\U00002501\U00002501", "\U0000251B",									// borders [10..13]	 : ┃┗ ━━ ┛
 		};
 
@@ -150,13 +150,13 @@ private:
 		// The first 3 rows of each Tetris block as a flat string_view array for the preview. Access: FLAT_BLOCKS[ nextID - 1 ] !!!
 		constexpr static std::array<FlatBlock, 7> FLAT_BLOCKS =
 		{ {
-			{ "  \U0001F7E5    ", "  \U0001F7E5\U0001F7E5  ", "    \U0001F7E5  " },		// 1: S			(3x3) 🟥
-			{ "    \U0001F7E9  ", "  \U0001F7E9\U0001F7E9  ", "  \U0001F7E9    " },		// 2: Z			(3x3) 🟩
-			{ "  \U0001F7E6\U0001F7E6  ", "  \U0001F7E6    ", "  \U0001F7E6    " },		// 3: Gamma		(3x3) 🟦
-			{ "  \U0001F7E7    ", "  \U0001F7E7    ", "  \U0001F7E7\U0001F7E7  " },		// 4: L			(3x3) 🟧
-			{ "  \U0001F7EA    ", "  \U0001F7EA\U0001F7EA  ", "  \U0001F7EA    " },		// 5: T			(3x3) 🟪
-			{ "        ", "  \U0001F7E8\U0001F7E8  ", "  \U0001F7E8\U0001F7E8  " },		// 6: Square	(4x4) 🟨  1 line lower (for a better preview look)
-			{ "        ", "\U0001F7EB\U0001F7EB\U0001F7EB\U0001F7EB", "        " },		// 7: Pipe		(4x4) 🟫
+			{ "  \U0001F7E5    ", "  \U0001F7E5\U0001F7E5  ", "    \U0001F7E5  " },		// 1: S (candy-apple red)
+			{ "    \U0001F7E9  ", "  \U0001F7E9\U0001F7E9  ", "  \U0001F7E9    " },		// 2: Z (evergreen)
+			{ "  \U0001F7E8\U0001F7E8  ", "  \U0001F7E8    ", "  \U0001F7E8    " },		// 3: Gamma (gold)
+			{ "  \U00002B1C    ", "  \U00002B1C    ", "  \U00002B1C\U00002B1C  " },		// 4: L (snow)
+			{ "  \U0001F7E6    ", "  \U0001F7E6\U0001F7E6  ", "  \U0001F7E6    " },		// 5: T (winter blue)
+			{ "        ", "  \U0001F7E5\U0001F7E5  ", "  \U0001F7E5\U0001F7E5  " },		// 6: Square (gift red)
+			{ "        ", "\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9", "        " },		// 7: Pipe (evergreen)
 			}
 		};
 

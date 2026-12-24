@@ -4,16 +4,16 @@
 [![Add your game](https://img.shields.io/badge/Add%20your%20game!-brightgreen?style=for-the-badge)](#add-your-game)
 [![Gallary](https://img.shields.io/badge/Gallary-brightgreen?style=for-the-badge)](#gallery)
 
-# 🌌 THE MULTIVERSE (C++ Project)
+# 🎄 THE MULTIVERSE: CHRISTMAS EDITION (C++ Project)
 
-Welcome to **THE MULTIVERSE**, a console-based C++ game collection created as a fun open source project.  
-It includes multiple mini-games, interactive story sections, and simple RPG-style battles.
+Welcome to **THE MULTIVERSE**, a console-based C++ game collection dressed up for the holidays.
+This seasonal edition brings Christmas visuals and copy to the menus and mini-games while keeping their gameplay rules intact.
 
 ---
 
 ## 📌 About the Project
 
-This project is a **stable-stage multi-game program** built in C++.  
+This project is a **stable-stage multi-game program** built in C++, with a seasonal Christmas presentation.
 It runs in the terminal and uses text input/output for gameplay.
 
 The goal of this project is to:
@@ -29,23 +29,28 @@ The goal of this project is to:
 
 Main menu:
 
-- **[1] Guessing Game** — number-guessing mini-game with basic RNG
-- **[2] Personality Modules** — opens the personality submenu
-- **[3] Text-Based RPG Engine** — RPG-style battle flow (`rpg_game`)
-- **[4] Reptor Tasks** — task mini-game module
-- **[5] Coder's Ttype** — typing-oriented module
-- **[6] TetrisX** - A Tetris game created by [@iibram](https://github.com/iibram) and upgraded by [@Owenb135](https://github.com/Owenb135)
-- **[7] Snake** - A simple Snake game using the same style as **TetrisX**
-- **[8] Pong** — play to 20 points against a computer-controlled paddle with W/S controls
+- **[1] Santa's Secret Number** — number-guessing mini-game with basic RNG
+- **[2] Holiday Personality Cabin** — opens the personality submenu
+- **[3] North Pole RPG** — a winter-themed RPG battle flow (`rpg_game`)
+- **[4] Reindeer Tasks** — keep track of the North Pole delivery list
+- **[5] Coder's Ttype** — track coding sessions at the elf workshop
+- **[6] TetrisX: Gift Stack** — holiday-styled TetrisX, created by [@iibram](https://github.com/iibram) and upgraded by [@Owenb135](https://github.com/Owenb135)
+- **[7] Santa's Snake** — collect presents in a winter-themed Snake game
+- **[8] Christmas Pong** — return Santa's snowball to the elf; first to 20 points wins
 
-Personality submenu:
+Holiday personality submenu:
 
-- **[1] User Verification** — user-specific interactive prompts
-- **[2] Eli's Crazy Program** — character dialogue / story sandbox
-- **[3] Tyler's Module** — interactive text module
-- **[4] Runtime System Error Sandbox** — error / sandbox demo
-- **[5] Jason's Sandbox** — additional sandbox module
-- **[0] Return to the main menu**
+- **[1] North Pole Guest List** — user-specific holiday prompts
+- **[2] Eli's Elf Workshop** — character dialogue / story sandbox
+- **[3] Tyler's Toy Shop** — interactive text module
+- **[4] Winter System Error Sandbox** — snowy error / sandbox demo
+- **[5] Jason's Snow Day Sandbox** — additional winter-themed module
+- **[0] Return to the Christmas menu**
+
+Seasonal presentation:
+
+- Christmas-themed startup, menus, mini-game instructions, HUDs, game boards, and module dialogue
+- Gameplay rules and controls are unchanged; the holiday presentation is a separate seasonal layer
 
 Cross-cutting:
 
@@ -182,25 +187,27 @@ TetrisX is a project licensed under MIT.
 
 ## Gallery
 
+The screenshots below show the original game layouts; the running Christmas edition adds the seasonal visuals and copy described above.
+
 ### Main Menu
 <img src="Screenshots/main-menu.png" alt="Main Menu" width="600">
 
-This is the gateway to the whole Multiverse. One menu, eleven different worlds, and you decide where the adventure begins.
+This is the gateway to the whole Multiverse. Choose a holiday-themed module and decide where the adventure begins.
 
 ### Snake
 <img src="Screenshots/snake.png" alt="Snake" width="600">
 
-A tiny green snake chasing a red apple. The walls are close, the tail keeps growing, and one wrong turn ends the run.
+Santa's reindeer trail gathers presents through a snowy maze. The tail keeps growing, and one wrong turn ends the run.
 
 ### TetrisX
 <img src="Screenshots/tetrisx.png" alt="TetrisX" width="600">
 
-Colourful blocks drop from the top while the next piece waits in the corner. Every cleared line feels like a small victory.
+Festive gift-colored blocks drop from the top while the next piece waits in the corner. Every cleared line sparkles.
 
 ### Guessing Game
 <img src="Screenshots/guessing-game.png" alt="Guessing Game" width="600">
 
-Pick a difficulty, from a gentle 1 to 50 up to a tough 4-digit code, and try to read the computer's mind.
+Pick a difficulty, from a gentle 1 to 50 up to a four-digit gift-lock code, and help Santa find the number.
 
 ### RPG Battle
 <img src="Screenshots/rpg-battle.png" alt="RPG Battle" width="600">

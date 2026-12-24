@@ -18,22 +18,22 @@ void Guessing_game(sf::Music& bgMusic) {
   while (true) {
     clear_screen();
     std::cout << "┌─────────────────────────────────────────┐\n";
-    std::cout << "│              GUESSING GAME              │\n";
+    std::cout << "│       🎅 SANTA'S SECRET NUMBER 🎅       │\n";
     std::cout << "├─────────────────────────────────────────┤\n";
-    std::cout << "│  Select Difficulty / Mode:              │\n";
+    std::cout << "│  Pick a snowy challenge:                │\n";
     std::cout << "│  [1] Easy   (1 - 50)                    │\n";
     std::cout << "│  [2] Medium (1 - 100)                   │\n";
     std::cout << "│  [3] Hard   (1 - 500)                   │\n";
-    std::cout << "│  [4] 4-Digit Code (1000 - 9999)         │\n";
-    std::cout << "│  [0] Return to Main Menu                │\n";
+    std::cout << "│  [4] 4-Digit Gift Lock (1000 - 9999)    │\n";
+    std::cout << "│  [0] Return to Christmas Menu           │\n";
     std::cout << "└─────────────────────────────────────────┘\n\n";
-    std::cout << "Enter selection index: ";
+    std::cout << "❄️  Choose a challenge: ";
 
     int choice;
     if (!(std::cin >> choice)) {
       std::cin.clear();
       std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-      std::cout << "Invalid selection. Please choose an option from the menu.\n";
+      std::cout << "That number isn't on the nice list. Try again.\n";
       std::this_thread::sleep_for(std::chrono::seconds(1));
       continue;
     }
@@ -58,7 +58,7 @@ void Guessing_game(sf::Music& bgMusic) {
       minVal = 1000;
       maxVal = 9999;
     } else {
-      std::cout << "Invalid selection. Please choose a valid difficulty level (0-4).\n";
+      std::cout << "Choose a snowy challenge from 0 to 4.\n";
       std::this_thread::sleep_for(std::chrono::seconds(1));
       continue;
     }
@@ -70,46 +70,46 @@ void Guessing_game(sf::Music& bgMusic) {
 
     clear_screen();
     std::cout << "┌─────────────────────────────────────────┐\n";
-    std::cout << "│              GUESSING GAME              │\n";
+    std::cout << "│       🎁 SANTA'S SECRET NUMBER 🎁       │\n";
     std::cout << "└─────────────────────────────────────────┘\n\n";
     if (choice == 4) {
-      std::cout << "A secret 4-digit code between 1000 and 9999 has been generated!\n";
+      std::cout << "Santa has set a secret 4-digit gift-lock code!\n";
     } else {
-      std::cout << "I have chosen a secret number between " << minVal << " and " << maxVal << ".\n";
+      std::cout << "An elf picked a secret number between " << minVal << " and " << maxVal << ".\n";
     }
-    std::cout << "Try to guess it in as few attempts as possible!\n";
-    std::cout << "(Enter 0 at any time to give up)\n\n";
+    std::cout << "Guess the secret before the reindeer leave the rooftop!\n";
+    std::cout << "(Enter 0 at any time to unwrap the answer)\n\n";
 
     while (true) {
       std::cout << "Enter your guess: ";
       if (!(std::cin >> guess)) {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Invalid input! Please enter a valid number.\n\n";
+        std::cout << "That isn't a number an elf can use. Try again.\n\n";
         continue;
       }
 
       if (guess == 0) {
-        std::cout << "\nYou gave up! The secret number was: " << secret << "\n\n";
+        std::cout << "\nYou unwrapped the answer: " << secret << "\n\n";
         break;
       }
 
       if (guess < minVal || guess > maxVal) {
-        std::cout << "Out of range! Please enter a number between " << minVal << " and " << maxVal << ".\n\n";
+        std::cout << "That guess is outside the snowbank! Enter " << minVal << " to " << maxVal << ".\n\n";
         continue;
       }
 
       attempts++;
 
       if (guess < secret) {
-        std::cout << "Too low! Try again.\n\n";
+        std::cout << "Too low! The elves' number is higher. Try again.\n\n";
       } else if (guess > secret) {
-        std::cout << "Too high! Try again.\n\n";
+        std::cout << "Too high! The elves' number is lower. Try again.\n\n";
       } else {
-        std::cout << "\nGood job, you did it!\n";
+        std::cout << "\n🎄 Ho ho ho! You found it!\n";
         std::cout << "You guessed the secret number (" << secret << ") in " << attempts;
         if (attempts == 1) {
-          std::cout << " attempt! First try, incredible!\n\n";
+          std::cout << " attempt! An amazing first-try Christmas miracle!\n\n";
         } else {
           std::cout << " attempts!\n\n";
         }
@@ -118,14 +118,14 @@ void Guessing_game(sf::Music& bgMusic) {
     }
 
     std::this_thread::sleep_for(std::chrono::seconds(2));
-    std::cout << "Would you like to play again? (y/n): ";
+    std::cout << "Want another turn at Santa's gift lock? (y/n): ";
     std::string question;
     std::cin >> question;
     std::string q = lowercase(question);
     if (q == "yes" || q == "y" || q == "sure" || q == "yeah" || q == "okay" || q == "ok" || q == "s") {
       continue;
     } else {
-      std::cout << "Thanks for playing! Returning to menu...\n";
+      std::cout << "Thanks for helping Santa! Returning to the Christmas menu...\n";
       std::this_thread::sleep_for(std::chrono::seconds(1));
       break;
     }

@@ -10,7 +10,7 @@ void run_personality_menu() {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             clear_screen();
-            std::cout << "Invalid selection. Please try again.\n";
+            std::cout << "❄️  That selection slipped on the ice. Try again.\n";
             std::this_thread::sleep_for(std::chrono::seconds(2));
             clear_screen();
             continue;
@@ -22,7 +22,7 @@ void run_personality_menu() {
         }
         if (module < 1 || module > 5) {
             clear_screen();
-            std::cout << "Invalid selection. Please try again.\n";
+            std::cout << "🎄 Choose one of the holiday cabin options.\n";
             std::this_thread::sleep_for(std::chrono::seconds(2));
             clear_screen();
             continue;
@@ -52,16 +52,23 @@ int main() {
     playTrack(bgMusic, "chiptune.ogg");
 
     std::cout
-        << R"(╦ ╦┌─┐┬  ┌─┐┌─┐┌┬┐┌─┐  ┌┬┐┌─┐  ┌┬┐┬ ┬┌─┐  ┌┬┐┬ ┬┬ ┌┬┐┬┬  ┬┌─┐┬─┐┌─┐┌─┐
-║║║├┤ │  │  │ ││││├┤    │ │ │   │ ├─┤├┤   ││││ ││  │ │└┐┌┘├┤ ├┬┘└─┐├┤ 
-╚╩╝└─┘┴─┘└─┘└─┘┴ ┴└─┘   ┴ └─┘   ┴ ┴ ┴└─┘  ┴ ┴└─┘┴─┘┴ ┴ └┘ └─┘┴└─└─┘└─┘)" << '\n';
+        << R"(
+                 ⭐
+                /\
+               /🎄\
+              /🎁🎄\
+             /🎄🎄🎄\
+                ||
+       ❄️  MERRY CHRISTMAS  ❄️
+          THE MULTIVERSE
+)" << '\n';
 
-    std::cout << "VERSION: " << get_version() << '\n';
+    std::cout << "🎅 HOLIDAY EDITION  |  VERSION: " << get_version() << '\n';
     std::this_thread::sleep_for(5s);
     clear_screen();
-    std::cout << "This program consists with lots of games\n";
-    std::cout << "CREATED BY OWENB135/OWEN0963\n";
-    std::cout << "Remember that this program doesn't use GUI, so type instead.\n\n";
+    std::cout << "Welcome to a winter wonderland full of games!\n";
+    std::cout << "Made by OWENB135/OWEN0963, with a little help from Santa.\n";
+    std::cout << "This is a text-based adventure, so type your choices to play.\n\n";
     std::this_thread::sleep_for(4000ms);
     clear_screen();
 
@@ -73,7 +80,7 @@ int main() {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             clear_screen();
-            std::cout << "Invalid selection. Please try again.\n";
+            std::cout << "❄️  That selection slipped on the ice. Try again.\n";
             std::this_thread::sleep_for(2s);
             clear_screen();
             continue;
@@ -81,7 +88,7 @@ int main() {
 
         if (game == 1) {
             clear_screen();
-            std::cout << "Starting guessing game...\n";
+            std::cout << "🎁 Delivering Santa's secret-number challenge...\n";
             Guessing_game(bgMusic);
             clear_screen();
         } else if (game == 2) {
@@ -112,12 +119,12 @@ int main() {
             pong_game();
             clear_screen();
         } else if (game == 0) {
-            std::cout << "Thanks for playing! Goodbye!\n";
+            std::cout << "🎄 Thanks for visiting the Multiverse. Merry Christmas!\n";
             std::this_thread::sleep_for(1s);
             break;
         } else {
             clear_screen();
-            std::cout << "Invalid selection. Please try again.\n";
+            std::cout << "☃️  Not on Santa's list. Please choose a menu number.\n";
             std::this_thread::sleep_for(2s);
             clear_screen();
         }

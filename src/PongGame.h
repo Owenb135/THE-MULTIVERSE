@@ -54,8 +54,8 @@ private:
 		static constexpr std::string_view SHOW_CURSOR = "\033[?25h";
 		static constexpr int FRAME_MS = 20;
 		static constexpr int BALL_STEP_MS = 100;
-		static constexpr std::array<std::string_view, 5> VISUALS = {
-			"  ", "🟥", "🟦", "⚪", "⬛"
+		static constexpr std::array<std::string_view, 6> VISUALS = {
+			"  ", "🟩", "🟥", "⚪", "🟥", "⬜"
 		};
 	};
 
