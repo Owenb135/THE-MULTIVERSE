@@ -13,9 +13,9 @@ This seasonal edition brings Christmas visuals and copy to the menus and mini-ga
 
 ## Christmas Trailer
 
-Watch the final trailer, captured from the actual terminal gameplay:
+The preview plays inline; select it to open the full-resolution trailer:
 
-https://github.com/user-attachments/assets/a3841621-093e-4730-9ae2-676949929d73
+[![Auto-playing Christmas trailer preview](Screenshots/christmas-trailer-preview.gif)](https://github.com/user-attachments/assets/a3841621-093e-4730-9ae2-676949929d73)
 
 ---
 
