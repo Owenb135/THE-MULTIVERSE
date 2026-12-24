@@ -263,11 +263,7 @@ void SnakeGame::drawBoard()
 		for (uint16_t col = 0; col < Configs::BOARD_W; ++col)
 		{
 			const uint8_t cell = board[idx(row, col)];
-			if (cell == 2)
-			{
-				ss << Configs::HEAD_VISUALS[static_cast<std::size_t>(dir)];
-			}
-			else if (cell == 4)
+			if (cell == 4)
 			{
 				ss << Configs::BORDER_VISUALS[Configs::borderOffset(row, col) % 2];
 			}

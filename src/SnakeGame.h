@@ -58,23 +58,20 @@ private:
 		constexpr static std::string_view HIDE_CURSOR = "\033[?25l";		// ANSI Code: hide cursor
 		constexpr static std::string_view SHOW_CURSOR = "\033[?25h";		// ANSI Code: show cursor
 
-		// Use two ASCII columns per cell so the board stays aligned in every terminal.
+		// Match TetrisX's colored square-block sprites.
 		constexpr static std::string_view VISUALS[5] =
 		{
 			"  ",							// 0: free
-			"oo",							// 1: snake body
-			"o>",							// 2: direction is selected from HEAD_VISUALS
-			"[]",							// 3: wrapped present
-			"##",							// 4: rendered from BORDER_VISUALS
+			"\U0001F7E9",					// 1: evergreen snake body
+			"\U0001F7E5",					// 2: distinct red snake head
+			"\U0001F7E8",					// 3: gold present
+			"\U0001F7E5",					// 4: rendered from BORDER_VISUALS
 		};
-		constexpr static std::string_view HEAD_VISUALS[4] = { "^o", "vo", "<o", "o>" };
-		constexpr static std::string_view BORDER_VISUALS[2] = { "##", "==" };
-
-		static_assert(VISUALS[0].size() == 2 && VISUALS[1].size() == 2 &&
-			VISUALS[2].size() == 2 && VISUALS[3].size() == 2 && VISUALS[4].size() == 2);
-		static_assert(HEAD_VISUALS[0].size() == 2 && HEAD_VISUALS[1].size() == 2 &&
-			HEAD_VISUALS[2].size() == 2 && HEAD_VISUALS[3].size() == 2);
-		static_assert(BORDER_VISUALS[0].size() == 2 && BORDER_VISUALS[1].size() == 2);
+		constexpr static std::string_view BORDER_VISUALS[2] =
+		{
+			"\U0001F7E5",					// candy-apple red
+			"\U00002B1C",					// snow white
+		};
 
 		constexpr static int TICK_MS = 200;								// time (ms) between each snake step (constant speed)
 		constexpr static int FRAME_MS = 20;								// input-polling interval; keeps controls responsive between steps
