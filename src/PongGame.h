@@ -2,10 +2,15 @@
 
 #include "AsyncKey.h"
 
+#include <array>
+#include <cstdint>
+#include <sstream>
+#include <string_view>
+
 namespace pong {
 
-inline constexpr int kBoardWidth = 50;
-inline constexpr int kBoardHeight = 20;
+inline constexpr int kBoardWidth = 34;
+inline constexpr int kBoardHeight = 18;
 inline constexpr int kPaddleHeight = 4;
 inline constexpr int kLeftPaddleX = 2;
 inline constexpr int kRightPaddleX = kBoardWidth - 3;
@@ -35,13 +40,34 @@ public:
 	~PongGame();
 
 private:
-	pong::State state;
-	bool isRunning = true;
-	int botMoveDelay = 0;
+	struct Configs {
+		static constexpr std::string_view CURSOR_POS0 = "\033[H";
+		static constexpr std::string_view CLEAR_DISPL = "\033[2J";
+		static constexpr std::string_view HIDE_CURSOR = "\033[?25l";
+		static constexpr std::string_view SHOW_CURSOR = "\033[?25h";
+		static constexpr int FRAME_MS = 20;
+		static constexpr int BALL_STEP_MS = 100;
+		static constexpr std::array<std::string_view, 5> VISUALS = {
+			"  ", "🟥", "🟦", "⚪", "⬛"
+		};
+	};
 
+	pong::State state;
+	std::array<uint8_t, pong::kBoardWidth * pong::kBoardHeight> board{};
+	std::stringstream ss;
+	bool isRunning = true;
+	int ballFrame = 0;
+	int botFrame = 0;
+
+	void initNewGame();
+	void setBoard();
+	void startLoop();
 	void processInput();
 	void updatePlayerPaddle();
-	void updateBot();
+	void updateGame();
 	void drawBoard();
-	void startLoop();
+
+	static constexpr int idx(int row, int col) {
+		return row * pong::kBoardWidth + col;
+	}
 };
