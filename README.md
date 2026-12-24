@@ -36,7 +36,7 @@ Main menu:
 - **[5] Coder's Ttype** — track coding sessions at the elf workshop
 - **[6] TetrisX: Gift Stack** — holiday-styled TetrisX, created by [@iibram](https://github.com/iibram) and upgraded by [@Owenb135](https://github.com/Owenb135)
 - **[7] Santa's Snake** — collect presents in a winter-themed Snake game
-- **[8] Christmas Pong** — return Santa's snowball past a computer-controlled elf
+- **[8] Christmas Pong** — return Santa's snowball to the elf; first to 20 points wins
 
 Holiday personality submenu:
 

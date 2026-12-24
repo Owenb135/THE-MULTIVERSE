@@ -63,14 +63,31 @@ void testBotMovement() {
 	state.rightPaddleY = 4;
 	state.ballY = 10;
 	state.ballVelocityX = 1;
-	pong::moveBot(state);
+	pong::moveBot(state, 99);
 	expect(state.rightPaddleY == 5, "bot tracks the incoming ball one row per tick");
 
 	state.rightPaddleY = pong::kBoardHeight - pong::kPaddleHeight - 1;
 	state.ballY = pong::kBoardHeight - 2;
-	pong::moveBot(state);
+	pong::moveBot(state, 99);
 	expect(state.rightPaddleY == pong::kBoardHeight - pong::kPaddleHeight - 1,
 		"bot paddle stays inside the board");
+}
+
+void testBotErrorRate() {
+	expect(pong::botMakesError(0), "bot can make an error at the start of the percentile range");
+	expect(pong::botMakesError(pong::kBotErrorPercent - 1),
+		"bot errors across the configured 35 percent range");
+	expect(!pong::botMakesError(pong::kBotErrorPercent),
+		"bot moves outside the configured error range");
+	expect(!pong::botMakesError(99), "bot moves at the top of the percentile range");
+
+	pong::State state;
+	state.rightPaddleY = 4;
+	state.ballY = 10;
+	pong::moveBot(state, pong::kBotErrorPercent - 1);
+	expect(state.rightPaddleY == 4, "a bot error skips its paddle move");
+	pong::moveBot(state, pong::kBotErrorPercent);
+	expect(state.rightPaddleY == 5, "the bot resumes tracking after an error");
 }
 
 void testBotReturnsBall() {
@@ -82,7 +99,7 @@ void testBotReturnsBall() {
 	state.ballVelocityY = 1;
 
 	for (int step = 0; step < 7; ++step) {
-		pong::moveBot(state);
+		pong::moveBot(state, 99);
 		pong::advance(state);
 	}
 
@@ -139,6 +156,7 @@ int main() {
 	testWallBounce();
 	testPlayerMovement();
 	testBotMovement();
+	testBotErrorRate();
 	testBotReturnsBall();
 	testPaddleBounce();
 	testScoringAndWin();
