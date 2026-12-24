@@ -44,21 +44,37 @@ private:
 		constexpr static uint16_t BOARD_W = COLS + 2;						// + left/right border
 		constexpr static uint16_t BOARD_H = ROWS + 2;						// + top/bottom border
 		constexpr static uint32_t SIZE = static_cast<uint32_t>(BOARD_W) * BOARD_H;
+		static constexpr uint16_t borderOffset(uint16_t row, uint16_t col)
+		{
+			if (row == 0) return col;
+			if (col == BOARD_W - 1) return BOARD_W + row - 1;
+			if (row == BOARD_H - 1)
+				return BOARD_W + BOARD_H - 1 + BOARD_W - 2 - col;
+			return 2 * BOARD_W + BOARD_H - 2 + BOARD_H - 2 - row;
+		}
 
 		constexpr static std::string_view CURSOR_POS0 = "\033[H";			// ANSI Code: move cursor to pos 0
 		constexpr static std::string_view CLEAR_DISPL = "\033[2J";		// ANSI Code: clear console
 		constexpr static std::string_view HIDE_CURSOR = "\033[?25l";		// ANSI Code: hide cursor
 		constexpr static std::string_view SHOW_CURSOR = "\033[?25h";		// ANSI Code: show cursor
 
-		// Visualization of a cell. Access: VISUALS[ cell id ]
+		// Use two ASCII columns per cell so the board stays aligned in every terminal.
 		constexpr static std::string_view VISUALS[5] =
 		{
 			"  ",							// 0: free
-			"\U0001F7E9",					// 1: evergreen snake body
-			"\U0001F981",					// 2: reindeer snake head
-			"\U0001F381",					// 3: wrapped present
-			"\U00002744\U0000FE0F",			// 4: snowflake border
+			"oo",							// 1: snake body
+			"o>",							// 2: direction is selected from HEAD_VISUALS
+			"[]",							// 3: wrapped present
+			"##",							// 4: rendered from BORDER_VISUALS
 		};
+		constexpr static std::string_view HEAD_VISUALS[4] = { "^o", "vo", "<o", "o>" };
+		constexpr static std::string_view BORDER_VISUALS[2] = { "##", "==" };
+
+		static_assert(VISUALS[0].size() == 2 && VISUALS[1].size() == 2 &&
+			VISUALS[2].size() == 2 && VISUALS[3].size() == 2 && VISUALS[4].size() == 2);
+		static_assert(HEAD_VISUALS[0].size() == 2 && HEAD_VISUALS[1].size() == 2 &&
+			HEAD_VISUALS[2].size() == 2 && HEAD_VISUALS[3].size() == 2);
+		static_assert(BORDER_VISUALS[0].size() == 2 && BORDER_VISUALS[1].size() == 2);
 
 		constexpr static int TICK_MS = 200;								// time (ms) between each snake step (constant speed)
 		constexpr static int FRAME_MS = 20;								// input-polling interval; keeps controls responsive between steps
