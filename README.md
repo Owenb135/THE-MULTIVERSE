@@ -11,6 +11,14 @@ This seasonal edition brings Christmas visuals and copy to the menus and mini-ga
 
 ---
 
+## Christmas Trailer
+
+Watch the final trailer, captured from the actual terminal gameplay:
+
+https://github.com/user-attachments/assets/a3841621-093e-4730-9ae2-676949929d73
+
+---
+
 ## 📌 About the Project
 
 This project is a **stable-stage multi-game program** built in C++, with a seasonal Christmas presentation.
