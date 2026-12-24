@@ -1,6 +1,7 @@
 #include "game_modules.h"
 #include "audio.h"
 #include "external_modules.h"
+#include "PongGame.h"
 #include "SnakeGame.h"
 #include "TetrisX.h"
 
@@ -16,6 +17,10 @@ void snake_game() {
 
 void tetris_game() {
     TetrisX newGame;
+}
+
+void pong_game() {
+    PongGame newGame;
 }
 
 void r11(sf::Music& bgMusic) {

@@ -30,6 +30,7 @@ set(SOURCES
     src/personality_modules.cpp
     src/game_modules.cpp
     src/SnakeGame.cpp
+    src/PongGame.cpp
     src/menu.cpp
     src/test.cpp
     src/reptor-tasks.cpp
@@ -93,3 +94,10 @@ install(FILES
     DESTINATION share/TheMultiverse/music
 )
 include(CPack)
+
+include(CTest)
+if(BUILD_TESTING)
+	add_executable(PongGameTests tests/pong_game_test.cpp src/PongGame.cpp)
+	target_include_directories(PongGameTests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+	add_test(NAME PongGameTests COMMAND PongGameTests)
+endif()
