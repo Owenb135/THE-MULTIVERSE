@@ -39,13 +39,32 @@ void testWallBounce() {
 	expect(state.ballY == 2 && state.ballVelocityY == 1, "ball bounces down from the top wall");
 }
 
+void testPlayerMovement() {
+	pong::State state;
+	state.leftPaddleY = 7;
+	pong::movePlayer(state, pong::PlayerMove::Up);
+	expect(state.leftPaddleY == 5, "player moves two rows per key press");
+
+	pong::movePlayer(state, pong::PlayerMove::Down);
+	expect(state.leftPaddleY == 7, "player can move back down");
+
+	state.leftPaddleY = 1;
+	pong::movePlayer(state, pong::PlayerMove::Up);
+	expect(state.leftPaddleY == 1, "player paddle stays inside the top wall");
+
+	state.leftPaddleY = pong::kBoardHeight - pong::kPaddleHeight - 1;
+	pong::movePlayer(state, pong::PlayerMove::Down);
+	expect(state.leftPaddleY == pong::kBoardHeight - pong::kPaddleHeight - 1,
+		"player paddle stays inside the bottom wall");
+}
+
 void testBotMovement() {
 	pong::State state;
 	state.rightPaddleY = 4;
 	state.ballY = 10;
 	state.ballVelocityX = 1;
 	pong::moveBot(state);
-	expect(state.rightPaddleY == 6, "bot moves two rows toward the incoming ball each step");
+	expect(state.rightPaddleY == 5, "bot tracks the incoming ball one row per tick");
 
 	state.rightPaddleY = pong::kBoardHeight - pong::kPaddleHeight - 1;
 	state.ballY = pong::kBoardHeight - 2;
@@ -56,13 +75,13 @@ void testBotMovement() {
 
 void testBotReturnsBall() {
 	pong::State state;
-	state.rightPaddleY = 4;
-	state.ballX = pong::kRightPaddleX - 3;
+	state.rightPaddleY = 5;
+	state.ballX = pong::kRightPaddleX - 7;
 	state.ballY = 8;
 	state.ballVelocityX = 1;
 	state.ballVelocityY = 1;
 
-	for (int step = 0; step < 3; ++step) {
+	for (int step = 0; step < 7; ++step) {
 		pong::moveBot(state);
 		pong::advance(state);
 	}
@@ -118,6 +137,7 @@ void testScoringAndWin() {
 int main() {
 	testReset();
 	testWallBounce();
+	testPlayerMovement();
 	testBotMovement();
 	testBotReturnsBall();
 	testPaddleBounce();
