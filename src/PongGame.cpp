@@ -48,11 +48,7 @@ void moveBot(State& state) {
 	const int target = std::clamp(
 		state.ballVelocityX > 0 ? state.ballY - kPaddleHeight / 2 : center,
 		1, maxPaddleY);
-
-	if (state.rightPaddleY < target)
-		++state.rightPaddleY;
-	else if (state.rightPaddleY > target)
-		--state.rightPaddleY;
+	state.rightPaddleY += std::clamp(target - state.rightPaddleY, -2, 2);
 }
 
 void advance(State& state) {
@@ -121,7 +117,6 @@ PongGame::~PongGame() {
 void PongGame::initNewGame() {
 	pong::reset(state);
 	ballFrame = 0;
-	botFrame = 0;
 	setBoard();
 	drawBoard();
 }
@@ -194,10 +189,7 @@ void PongGame::updatePlayerPaddle() {
 }
 
 void PongGame::updateGame() {
-	if (++botFrame >= 2) {
-		botFrame = 0;
-		pong::moveBot(state);
-	}
+	pong::moveBot(state);
 	pong::advance(state);
 }
 

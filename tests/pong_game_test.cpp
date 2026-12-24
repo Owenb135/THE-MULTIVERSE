@@ -45,13 +45,31 @@ void testBotMovement() {
 	state.ballY = 10;
 	state.ballVelocityX = 1;
 	pong::moveBot(state);
-	expect(state.rightPaddleY == 5, "bot moves toward the incoming ball");
+	expect(state.rightPaddleY == 6, "bot moves two rows toward the incoming ball each step");
 
 	state.rightPaddleY = pong::kBoardHeight - pong::kPaddleHeight - 1;
 	state.ballY = pong::kBoardHeight - 2;
 	pong::moveBot(state);
 	expect(state.rightPaddleY == pong::kBoardHeight - pong::kPaddleHeight - 1,
 		"bot paddle stays inside the board");
+}
+
+void testBotReturnsBall() {
+	pong::State state;
+	state.rightPaddleY = 4;
+	state.ballX = pong::kRightPaddleX - 3;
+	state.ballY = 8;
+	state.ballVelocityX = 1;
+	state.ballVelocityY = 1;
+
+	for (int step = 0; step < 3; ++step) {
+		pong::moveBot(state);
+		pong::advance(state);
+	}
+
+	expect(state.ballX == pong::kRightPaddleX && state.ballVelocityX == -1,
+		"bot tracks and returns a descending ball from a distant paddle position");
+	expect(state.rightScore == 0, "a successful bot return does not award a point");
 }
 
 void testPaddleBounce() {
@@ -101,6 +119,7 @@ int main() {
 	testReset();
 	testWallBounce();
 	testBotMovement();
+	testBotReturnsBall();
 	testPaddleBounce();
 	testScoringAndWin();
 	return failures == 0 ? 0 : 1;
