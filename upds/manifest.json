@@ -1,6 +1,6 @@
 {
-  "latest_version": "1.5.1",
-  "release_notes": "Version 1.5.1 adds the final Christmas trailer and seasonal game updates.",
+  "latest_version": "1.5.2",
+  "release_notes": "Pong color boarder error fix",
   "platforms": {
     "ubuntu_deb": {
       "url": "https://github.com/Owenb135/THE-MULTIVERSE/releases/download/latest/build.deb",
