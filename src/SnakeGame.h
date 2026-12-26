@@ -70,7 +70,7 @@ private:
 		constexpr static std::string_view BORDER_VISUALS[2] =
 		{
 			"\U0001F7E5",					// candy-apple red
-			"\U0001F7E6",					// snow white
+			"\U0001F7E6",					// blue
 		};
 
 		constexpr static int TICK_MS = 200;								// time (ms) between each snake step (constant speed)
