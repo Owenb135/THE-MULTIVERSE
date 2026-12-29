@@ -1,6 +1,6 @@
 {
-  "latest_version": "1.5.2",
-  "release_notes": "Pong color boarder error fix",
+  "latest_version": "1.5.3",
+  "release_notes": "Windows updater fix",
   "platforms": {
     "ubuntu_deb": {
       "url": "https://github.com/Owenb135/THE-MULTIVERSE/releases/download/latest/build.deb",
