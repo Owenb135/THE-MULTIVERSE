@@ -141,7 +141,8 @@ std::wstring quote_argument(const std::wstring& argument) {
 
 int run_process(const std::vector<std::string>& arguments,
                 std::string* output = nullptr,
-                bool detached = false) {
+                bool detached = false,
+                const std::filesystem::path* working_directory = nullptr) {
     if (arguments.empty()) return -1;
     std::wstring command_line;
     for (const auto& argument : arguments) {
@@ -166,9 +167,12 @@ int run_process(const std::vector<std::string>& arguments,
     }
 
     PROCESS_INFORMATION process{};
-    const DWORD flags = detached ? DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP : CREATE_NO_WINDOW;
+    const DWORD flags = detached ? CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP : CREATE_NO_WINDOW;
+    const std::wstring working_directory_native =
+        working_directory ? working_directory->native() : std::wstring{};
     const BOOL created = CreateProcessW(nullptr, command_line.data(), nullptr, nullptr,
-                                        output ? TRUE : FALSE, flags, nullptr, nullptr,
+                                        output ? TRUE : FALSE, flags, nullptr,
+                                        working_directory ? working_directory_native.c_str() : nullptr,
                                         &startup, &process);
     if (write_pipe) CloseHandle(write_pipe);
     if (!created) {
@@ -318,6 +322,8 @@ bool schedule_windows_install(const std::filesystem::path& extracted,
            << "$StageDir = " << powershell_literal(path_utf8(stage_directory)) << "\n"
            << "$TempDir = " << powershell_literal(path_utf8(temporary_directory)) << "\n"
            << "$BackupDir = $InstallDir + '.update-backup'\n"
+           << "$LogPath = Join-Path $TempDir 'install-update.log'\n"
+           << "try {\n"
            << "while (Get-Process -Id $ParentPid -ErrorAction SilentlyContinue) { "
               "Start-Sleep -Milliseconds 250 }\n"
            << "if (Test-Path -LiteralPath $BackupDir) { throw 'Update backup already exists.' }\n"
@@ -334,7 +340,17 @@ bool schedule_windows_install(const std::filesystem::path& extracted,
            << "  throw\n"
            << "}\n"
            << "Remove-Item -LiteralPath $BackupDir -Recurse -Force\n"
-           << "Remove-Item -LiteralPath $TempDir -Recurse -Force -ErrorAction SilentlyContinue\n";
+           << "Remove-Item -LiteralPath $TempDir -Recurse -Force -ErrorAction SilentlyContinue\n"
+           << "} catch {\n"
+           << "  $Failure = $_\n"
+           << "  $Details = \"[{0}] Windows update installation failed:`n{1}\" -f "
+              "(Get-Date -Format o), ($Failure | Out-String -Width 4096)\n"
+           << "  if ($Failure.ScriptStackTrace) { "
+              "$Details += \"Script stack:`n$($Failure.ScriptStackTrace)`n\" }\n"
+           << "  [System.IO.File]::AppendAllText($LogPath, $Details + "
+              "[Environment]::NewLine)\n"
+           << "  exit 1\n"
+           << "}\n";
     output.close();
     if (!output) {
         std::filesystem::remove_all(stage_directory);
@@ -344,7 +360,7 @@ bool schedule_windows_install(const std::filesystem::path& extracted,
 
     if (run_process({"powershell.exe", "-NoProfile", "-NonInteractive",
                      "-ExecutionPolicy", "Bypass", "-File", path_utf8(script)},
-                    nullptr, true) != 0) {
+                    nullptr, true, &parent) != 0) {
         std::filesystem::remove_all(stage_directory);
         std::cerr << "[Updater] Could not start the Windows update helper.\n";
         return false;
@@ -417,7 +433,7 @@ void handle_windows_updates_impl() {
     }
     const std::string extract_command =
         "$ErrorActionPreference = 'Stop'; "
-        "Add-Type -AssemblyName System.IO.Compression; "
+        "Add-Type -AssemblyName System.IO.Compression.FileSystem; "
         "$archive = [IO.Compression.ZipFile]::OpenRead(" +
         powershell_literal(path_utf8(package)) + "); "
         "try { foreach ($entry in $archive.Entries) { "
@@ -426,7 +442,6 @@ void handle_windows_updates_impl() {
         "$name.Split('/') -contains '..' -or "
         "(($entry.ExternalAttributes -shr 16) -band 0xF000) -eq 0xA000) "
         "{ throw 'Unsafe ZIP entry.' } } } finally { $archive.Dispose() }; "
-        "Add-Type -AssemblyName System.IO.Compression.FileSystem; "
         "[IO.Compression.ZipFile]::ExtractToDirectory(" +
         powershell_literal(path_utf8(package)) + "," +
         powershell_literal(path_utf8(extracted)) + ")";
