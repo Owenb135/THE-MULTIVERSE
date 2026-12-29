@@ -322,6 +322,8 @@ bool schedule_windows_install(const std::filesystem::path& extracted,
            << "$StageDir = " << powershell_literal(path_utf8(stage_directory)) << "\n"
            << "$TempDir = " << powershell_literal(path_utf8(temporary_directory)) << "\n"
            << "$BackupDir = $InstallDir + '.update-backup'\n"
+           << "$LogPath = Join-Path $TempDir 'install-update.log'\n"
+           << "try {\n"
            << "while (Get-Process -Id $ParentPid -ErrorAction SilentlyContinue) { "
               "Start-Sleep -Milliseconds 250 }\n"
            << "if (Test-Path -LiteralPath $BackupDir) { throw 'Update backup already exists.' }\n"
@@ -338,7 +340,17 @@ bool schedule_windows_install(const std::filesystem::path& extracted,
            << "  throw\n"
            << "}\n"
            << "Remove-Item -LiteralPath $BackupDir -Recurse -Force\n"
-           << "Remove-Item -LiteralPath $TempDir -Recurse -Force -ErrorAction SilentlyContinue\n";
+           << "Remove-Item -LiteralPath $TempDir -Recurse -Force -ErrorAction SilentlyContinue\n"
+           << "} catch {\n"
+           << "  $Failure = $_\n"
+           << "  $Details = \"[{0}] Windows update installation failed:`n{1}\" -f "
+              "(Get-Date -Format o), ($Failure | Out-String -Width 4096)\n"
+           << "  if ($Failure.ScriptStackTrace) { "
+              "$Details += \"Script stack:`n$($Failure.ScriptStackTrace)`n\" }\n"
+           << "  [System.IO.File]::AppendAllText($LogPath, $Details + "
+              "[Environment]::NewLine)\n"
+           << "  exit 1\n"
+           << "}\n";
     output.close();
     if (!output) {
         std::filesystem::remove_all(stage_directory);
