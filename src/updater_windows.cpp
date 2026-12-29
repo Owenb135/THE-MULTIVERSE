@@ -167,7 +167,7 @@ int run_process(const std::vector<std::string>& arguments,
     }
 
     PROCESS_INFORMATION process{};
-    const DWORD flags = detached ? DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP : CREATE_NO_WINDOW;
+    const DWORD flags = detached ? CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP : CREATE_NO_WINDOW;
     const std::wstring working_directory_native =
         working_directory ? working_directory->native() : std::wstring{};
     const BOOL created = CreateProcessW(nullptr, command_line.data(), nullptr, nullptr,
