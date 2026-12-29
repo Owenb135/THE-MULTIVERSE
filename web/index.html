@@ -1,10 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>The Multiverse (An open source project)</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="THE MULTIVERSE is an open-source C++ console game collection.">
+<title>The Multiverse (An open source project)</title>
+<link rel="icon" href="images/icon.png">
+<style>
+:root{--bg:#120f2b;--text:#f1efff;--muted:#b4afd6;--gold:#ffd166;--line:#373066}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:17px/1.65 system-ui,sans-serif}
+.wrap{width:min(1080px,92%);margin:auto}
+a{color:var(--gold)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:20px;padding:20px 0;align-items:center}
+nav strong{margin-right:auto}
+h1{font:700 clamp(2.4rem,8vw,5.2rem)/1.05 ui-monospace,Consolas,monospace;margin:56px 0 18px}
+h2{font:700 1.8rem/1.2 ui-monospace,Consolas,monospace;margin-bottom:20px}
+p{max-width:68ch;color:var(--muted)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{padding:12px 22px;border:2px solid var(--gold);border-radius:6px;text-decoration:none;font-weight:700}
+.main{background:var(--gold);color:var(--bg)}
+img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.games{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 32px}
+.games li{padding:14px 0;border-top:1px solid var(--line);color:var(--muted)}
+.games b{display:block;color:var(--text)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:6px}
+ul.plain{margin:16px 0 0 20px;color:var(--muted)}
+footer{padding:32px 0;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-
+<div class="wrap">
+<nav>
+  <strong>THE MULTIVERSE</strong>
+  <a href="#games">Games</a><a href="#screens">Screenshots</a><a href="#updates">Updates</a>
+  <a href="https://github.com/Owenb135/THE-MULTIVERSE">GitHub</a>
+</nav>
+<header>
+  <h1>THE MULTIVERSE</h1>
+  <p>An open-source collection of console games and interactive modules, written in C++. Play in your terminal, read the code, and add to it. The current build wears a Christmas theme.</p>
+  <div class="btns">
+    <a class="btn main" href="https://github.com/Owenb135/THE-MULTIVERSE/releases">Download the project</a>
+    <a class="btn" href="https://github.com/Owenb135/THE-MULTIVERSE/issues">Fix a bug or contribute</a>
+  </div>
+</header>
+<main>
+<section id="games">
+  <h2>Games and features</h2>
+  <ul class="games">
+    <li><b>Santa's Secret Number</b>Guess the random number.</li>
+    <li><b>Holiday Personality Cabin</b>A submenu of character and story modules.</li>
+    <li><b>North Pole RPG</b>A winter-themed battle game.</li>
+    <li><b>Reindeer Tasks</b>Keep a delivery task list.</li>
+    <li><b>Coder's Ttype</b>Track your coding sessions.</li>
+    <li><b>TetrisX: Gift Stack</b>By iibram, upgraded by Owenb135.</li>
+    <li><b>Santa's Snake</b>Collect presents as your snake grows.</li>
+    <li><b>Christmas Pong</b>First to 20 points wins.</li>
+  </ul>
+  <p>Background music uses SFML 2 and is optional.</p>
+</section>
+<section id="screens">
+  <h2>Screenshots</h2>
+  <div class="shots">
+    <figure><img src="images/main-menu.png" alt="Main menu"><figcaption>Main menu</figcaption></figure>
+    <figure><img src="images/tetrisx.png" alt="TetrisX game"><figcaption>TetrisX</figcaption></figure>
+    <figure><img src="images/snake.png" alt="Snake game"><figcaption>Snake</figcaption></figure>
+    <figure><img src="images/rpg-battle.png" alt="RPG battle"><figcaption>RPG battle</figcaption></figure>
+    <figure><img src="images/guessing-game.png" alt="Guessing game"><figcaption>Guessing game</figcaption></figure>
+  </div>
+</section>
+<section id="updates">
+  <h2>Updater and release packages</h2>
+  <p>The optional updater checks the project manifest and offers only versions newer than the one you are running. It validates .deb and .rpm packages and asks for authentication before installing them. Archive and ZIP installs update in place when the folder is writable and has its version marker.</p>
+  <ul class="plain">
+    <li>.deb for Debian and Ubuntu</li>
+    <li>.rpm for RPM-based distributions</li>
+    <li>.tar.gz for manual Linux installation</li>
+    <li>.zip for Windows</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>THE MULTIVERSE is licensed under <a href="https://github.com/Owenb135/THE-MULTIVERSE/blob/main/LICENSE">Apache 2.0</a>. TetrisX is licensed under MIT.</p>
+</footer>
+</div>
 </body>
 </html>
